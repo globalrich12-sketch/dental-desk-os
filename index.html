@@ -204,9 +204,6 @@ select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0
 .tier .nm{font-size:14px;font-weight:600;color:var(--muted)}
 .tier.best .nm{color:rgba(255,255,255,.6)}
 .tier .pr{font-size:34px;font-weight:700;margin-top:10px;letter-spacing:-.025em;line-height:1.1}
-.tier .pr del{font-size:15px;font-weight:500;color:var(--muted2);margin-right:10px;letter-spacing:-.01em;
-  text-decoration:line-through;text-decoration-thickness:1.5px;vertical-align:4px}
-.tier.best .pr del{color:rgba(255,255,255,.45)}
 .tier .pr small{display:block;font-size:12.5px;font-weight:400;color:var(--muted2);margin-top:6px;letter-spacing:-.008em}
 .tier.best .pr small{color:rgba(255,255,255,.5)}
 .tier .for{font-size:13px;color:var(--muted);margin-top:8px}
@@ -250,9 +247,21 @@ details.src summary::after{content:'';width:9px;height:9px;border-right:1.6px so
 details.src[open] summary::after{transform:rotate(-135deg)}
 details.src ul{margin:18px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.75}
 footer{padding:40px 0 60px;background:var(--bg)}
-footer .co{font-size:14px;font-weight:600}
+footer .biz{font-size:13px;font-weight:600;color:var(--ink);line-height:1.7}
 footer .info{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.75}
+footer .links{margin-top:14px;font-size:12.5px;color:var(--muted2)}
+footer .links .lk{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--ink2);text-decoration:underline;cursor:pointer}
+footer .links .sep{margin:0 8px;color:var(--muted2)}
 footer .legal{font-size:11.5px;color:var(--muted2);margin-top:18px;line-height:1.75}
+dialog.dlg{border:0;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 32px);max-height:82vh;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog.dlg::backdrop{background:rgba(0,0,0,.42)}
+dialog.dlg .dlg-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 22px 0}
+dialog.dlg .dlg-h h3{font-size:16px;margin:0;letter-spacing:-.02em}
+dialog.dlg .dlg-x{background:none;border:0;font-size:22px;line-height:1;color:var(--muted2);cursor:pointer;padding:2px 4px}
+dialog.dlg .dlg-b{padding:14px 22px 24px;font-size:13px;line-height:1.75;color:var(--ink2);overflow:auto}
+dialog.dlg .dlg-b ol{padding-left:18px;margin:8px 0 0}
+dialog.dlg .dlg-b li{margin-bottom:8px}
+dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
 
 /* ── 하단 고정 CTA ── */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.86);
@@ -387,7 +396,7 @@ footer .legal{font-size:11.5px;color:var(--muted2);margin-top:18px;line-height:1
     <div class="tiers">
       <div class="tier">
         <div class="nm">A. 스타터</div>
-        <div class="pr"><del>240만</del>190만 원<small>론칭가 · VAT 별도</small></div>
+        <div class="pr">190만 원<small>첫 3곳 한정 론칭가 · 4호부터 240만 원 인상 예정 · VAT 별도</small></div>
         <div class="for">1~2인 의원 · 예산 민감</div>
         <ul>
           <li>업무 SOP 12종 (접수·예약·수납·응대·리콜·마감)</li>
@@ -400,7 +409,7 @@ footer .legal{font-size:11.5px;color:var(--muted2);margin-top:18px;line-height:1
       <div class="tier best">
         <div class="flag">가장 많이 선택</div>
         <div class="nm">B. 프로 (풀)</div>
-        <div class="pr"><del>350만</del>290만 원<small>VAT 별도</small></div>
+        <div class="pr">290만 원<small>첫 3곳 한정 론칭가 · 4호부터 350만 원 인상 예정 · VAT 별도</small></div>
         <div class="for">3~5인 · 직원 교체가 잦은 병원</div>
         <ul>
           <li>스타터 전체</li>
@@ -428,6 +437,7 @@ footer .legal{font-size:11.5px;color:var(--muted2);margin-top:18px;line-height:1
       <div class="small" style="font-size:12.5px;color:var(--ink2)">
         <b>결제·보증</b><br>
         · 선금 50% / 납품 시 잔금 50% · 킹스 주식회사 세금계산서 발행 · 계좌이체(수수료 0원)<br>
+        · 선금·잔금 금액 — 스타터 각 <b>950,000원</b>(VAT 별도, VAT 포함 실입금액 1,045,000원) / 프로 각 <b>1,450,000원</b>(VAT 별도, VAT 포함 실입금액 1,595,000원)<br>
         · 납품 후 <b>14일 내 수정 2회 포함</b> (추가 수정은 월 운영에 포함)<br>
         · 3개월 내 신입이 1개월 안에 퇴사하면 <b>1회 무상 재작업 + 퇴사 사유 분석 리포트</b><br>
         · 템플릿만 먼저 필요하시면 <b>치과 데스크 SOP 6종 템플릿 4.9만 원</b>으로 시작하실 수 있습니다 (문자에 “템플릿”이라고 적어 주세요)
@@ -461,6 +471,7 @@ footer .legal{font-size:11.5px;color:var(--muted2);margin-top:18px;line-height:1
         <li>“개업 후 최대 애로 = 직원 구하기” — 서울S치과 서준석 원장 인터뷰(위키트리)</li>
         <li>원장 교육 40~60시간, 재채용 1회 500~1,300만 원 — 본 계산용 가정값(병원마다 다르므로 상담에서 원장님 숫자로 재계산)</li>
       </ul>
+    </details>
 
     <a class="cue" href="#diag" data-scroll>
       <span class="cue-k">마지막</span>
@@ -616,20 +627,53 @@ footer .legal{font-size:11.5px;color:var(--muted2);margin-top:18px;line-height:1
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
-    <div class="co">킹스 주식회사 <span style="font-weight:500;color:var(--muted2);font-size:12px;letter-spacing:.1em">KINGS INC.</span></div>
+    <div class="biz">킹스 주식회사 (KINGS INC.) | 대표 서경하 | 사업자등록번호 626-81-01149 | 문의 010-2940-0177</div>
     <div class="info">
-      대표 서경하 · 사업자등록번호 626-81-01149<br>
       경기도 김포시 김포한강9로75번길 142, 1동 419호(구래동)<br>
-      010-2940-0177 · <b>전국 화상(비대면) 미팅</b> — Zoom · Google Meet · 네이버 웨일온<br>
+      <b>전국 화상(비대면) 미팅</b> — Zoom · Google Meet · 네이버 웨일온<br>
       상담·미팅은 화상 또는 전화로 진행합니다. 사무실에 오실 필요 없이 상담·계약·인터뷰까지 비대면으로 끝납니다.
+    </div>
+    <div class="links">
+      <button type="button" class="lk" data-dlg="terms">이용약관</button><span class="sep">·</span><button type="button" class="lk" data-dlg="privacy">개인정보처리방침</button>
     </div>
     <div class="legal">
       본 페이지는 병원 내부 운영 자료 제작 서비스의 안내입니다. 환자 개인정보를 수집·보관하지 않으며, 의료광고·후기 콘텐츠를 제작하지 않습니다. 노무 문서(취업규칙·근로계약서 등) 작성 대행은 하지 않습니다. 계산기에 사용된 교육시간·시간당 진료이익·공백기 손실은 가정값이며, 실제 금액은 병원마다 다릅니다. 12문항 진단 결과는 의학적·경영적 진단이 아닌 자가 점검용 참고 자료입니다.
     </div>
   </div>
 </footer>
+
+<dialog class="dlg" id="dlg-terms">
+  <div class="dlg-h"><h3>이용약관</h3><button type="button" class="dlg-x" data-close aria-label="닫기">×</button></div>
+  <div class="dlg-b">
+    <ol>
+      <li><b>서비스</b> — 킹스 주식회사(이하 “회사”)는 5인 미만 치과의 병원 내부 운영 문서 「데스크 인수인계 OS」를 제작·납품합니다. 환자 진료, 의료광고·후기 콘텐츠, 노무 문서(취업규칙·근로계약서) 작성은 서비스 범위가 아닙니다.</li>
+      <li><b>계약 절차</b> — 신청 → 30분 화상 점검 → 견적·계약 → 선금 50% 입금 시 착수 → 2주 납품 → 잔금 50%. 모든 금액은 VAT 별도이며 세금계산서를 발행합니다.</li>
+      <li><b>수정</b> — 납품 후 14일 내 2회 무상 수정. 추가 수정은 월 운영(월 19만 원, VAT 별도)에 포함됩니다.</li>
+      <li><b>청약철회·환불</b> — 착수 전에는 전액 환불(수수료 없음). 착수 후에는 이미 진행된 작업 분량을 공제하고 환불합니다. 납품이 끝난 디지털 산출물은 복제 가능성 때문에 환불이 제한되며, 이 경우에도 하자·누락은 무상 보완합니다.</li>
+      <li><b>저작권</b> — 납품 문서의 사용권은 해당 병원 내부 사용에 한정되며, 재판매·외부 배포는 금지합니다.</li>
+      <li><b>분쟁</b> — 분쟁은 상호 협의로 해결하고, 관할 법원은 민사소송법이 정한 법원으로 합니다.</li>
+    </ol>
+    <div class="eff">시행일 2026-12-15 · 문의 010-2940-0177</div>
+  </div>
+</dialog>
+
+<dialog class="dlg" id="dlg-privacy">
+  <div class="dlg-h"><h3>개인정보처리방침</h3><button type="button" class="dlg-x" data-close aria-label="닫기">×</button></div>
+  <div class="dlg-b">
+    <ol>
+      <li><b>이 페이지에서 받지 않는 것</b> — 진단 답변과 계산기 입력값은 서버로 전송되거나 저장되지 않습니다. 입력값은 방문자 브라우저 안에서 문자 문안을 만드는 데에만 쓰입니다.</li>
+      <li><b>받는 정보</b> — 문자·전화로 상담을 신청하시면 병원명·성함·연락처를 받습니다. 상담·견적·계약 이행 목적으로만 사용하며, 그 밖의 목적으로 쓰지 않습니다.</li>
+      <li><b>보유 기간</b> — 상담만 진행한 경우 상담 종료 후 3개월 내 파기, 계약한 경우 관련 법령(전자상거래법·국세기본법)이 정한 기간 동안 보관합니다.</li>
+      <li><b>제3자 제공·처리 위탁</b> — 하지 않습니다.</li>
+      <li><b>개인정보 보호책임자</b> — 대표 서경하 (010-2940-0177). 언제든지 열람·정정·삭제를 요청할 수 있습니다.</li>
+    </ol>
+    <div class="eff">시행일 2026-12-15</div>
+  </div>
+</dialog>
 
 <div class="toast" id="toast">복사했습니다</div>
 
@@ -943,6 +987,24 @@ footer .legal{font-size:11.5px;color:var(--muted2);margin-top:18px;line-height:1
   calc();
   /* 접근성: 초기 aria 상태 */
   document.getElementById('scoreMsg').setAttribute('aria-live','polite');
+})();
+</script>
+<script>
+/* 이용약관·개인정보처리방침 모달 */
+(function(){
+  document.querySelectorAll('[data-dlg]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = document.getElementById('dlg-' + b.getAttribute('data-dlg'));
+      if(!d) return;
+      if(typeof d.showModal === 'function'){ d.showModal(); } else { d.setAttribute('open',''); }
+    });
+  });
+  document.querySelectorAll('dialog.dlg').forEach(function(d){
+    d.querySelectorAll('[data-close]').forEach(function(x){
+      x.addEventListener('click', function(){ d.close ? d.close() : d.removeAttribute('open'); });
+    });
+    d.addEventListener('click', function(e){ if(e.target === d){ d.close ? d.close() : d.removeAttribute('open'); } });
+  });
 })();
 </script>
 </body>
