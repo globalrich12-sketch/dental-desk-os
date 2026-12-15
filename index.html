@@ -37,10 +37,16 @@ svg{display:block}
 .lead{font-size:16.5px;color:var(--muted);margin-top:16px;line-height:1.65;letter-spacing:-.01em}
 .lead b{color:var(--ink);font-weight:600}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:30px}
-section{padding:64px 0}
+section{padding:20px 0}
 section:first-of-type{padding-top:24px}
 .small{font-size:13px;color:var(--muted);line-height:1.65;letter-spacing:-.01em}
 .hr{height:.5px;background:var(--hair);margin:24px 0}
+/* ── 시선 집중 (핵심 숫자·혜택) ── */
+.mark{font-weight:800;color:var(--ink);
+  background:linear-gradient(180deg,transparent 56%,rgba(250,204,21,.62) 56%,rgba(250,204,21,.62) 94%,transparent 94%);padding:0 1px}
+.kt{color:#FACC15;font-weight:800}
+.zero{display:inline-block;background:var(--green-bg);color:var(--green);font-weight:800;border-radius:7px;padding:1px 7px;white-space:nowrap}
+
 /* ── 다음 섹션 안내 (스크롤 유도) ── */
 .cue{display:flex;align-items:center;gap:14px;margin-top:28px;background:var(--card);border-radius:18px;
   padding:17px 18px;box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:.18s var(--ease)}
@@ -58,6 +64,58 @@ section:first-of-type{padding-top:24px}
 .dark .cue-a{color:#2997FF}
 .cue.back .cue-a{animation:none}
 @media (prefers-reduced-motion:reduce){.cue-a{animation:none}}
+/* ── 진단 카드 상단 훅 (딥네이비 × 노랑 고대비) ── */
+.diag-card{overflow:hidden}
+.diag-hook{
+  position:relative;overflow:hidden;border-radius:20px;padding:22px 22px 20px;
+  background:linear-gradient(145deg,#0F172A 0%,#16233B 58%,#1E293B 100%);
+  box-shadow:0 20px 44px -26px rgba(15,23,42,.8),0 0 0 1px rgba(15,23,42,.06);
+  color:#fff}
+.diag-hook::before{
+  content:'';position:absolute;top:-110px;right:-70px;width:250px;height:250px;border-radius:50%;
+  background:radial-gradient(circle,rgba(250,204,21,.32) 0%,rgba(250,204,21,0) 68%);pointer-events:none}
+.diag-hook::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,#FACC15 0%,#FACC15 40%,#3B82F6 100%)}
+.diag-hook .dh-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.diag-hook .dh-badge{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;white-space:nowrap;
+  background:#FACC15;color:#0B1220;font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.1;
+  box-shadow:0 6px 18px -6px rgba(250,204,21,.75)}
+.diag-hook .dh-badge::before{content:'';flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#0B1220}
+.diag-hook .dh-q{
+  position:relative;z-index:1;display:block;margin:14px 0 0;
+  font-size:23px;font-weight:800;line-height:1.32;letter-spacing:-.032em;color:#fff;word-break:keep-all}
+.diag-hook .dh-kicker{
+  position:relative;z-index:1;margin-top:9px;font-size:13px;line-height:1.55;letter-spacing:-.01em;
+  color:rgba(255,255,255,.7)}
+.diag-hook .dh-kicker b{color:#FACC15;font-weight:700}
+.diag-hook .dh-foot{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;
+  gap:6px 14px;flex-wrap:wrap;margin-top:12px}
+.diag-hook .diag-prog{
+  position:relative;z-index:1;display:inline-flex;align-items:baseline;gap:7px;
+  padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.09);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.diag-hook .diag-prog .n{font-size:25px;font-weight:800;line-height:1;color:#FACC15;letter-spacing:-.03em}
+.diag-hook .diag-prog .n i{font-style:normal;font-size:15px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:-.02em}
+.diag-hook .diag-prog .l{font-size:11px;color:rgba(255,255,255,.55);margin-top:3px;letter-spacing:-.005em}
+/* 상단 여백 정리 — 안전선 → 진단 섹션이 한 화면에 이어짐 */
+section.sec-safe{padding-bottom:12px}
+section#diag{padding-top:20px}
+@media (min-width:760px){
+  section.sec-safe{padding-bottom:18px}
+  section#diag{padding-top:26px}
+  .diag-hook{padding:26px 28px 24px;border-radius:22px}
+  .diag-hook .dh-q{font-size:27px;margin-top:16px}
+  .diag-hook .dh-kicker{font-size:13.5px}
+}
+@media (max-width:400px){
+  .diag-hook{padding:19px 17px 17px}
+  .diag-hook .dh-q{font-size:21px}
+  .diag-hook .dh-badge{font-size:11.5px;padding:7px 11px}
+  .diag-hook .diag-prog .n{font-size:22px}
+}
 
 
 /* ── 히어로 (애플 제품 페이지) ── */
@@ -69,6 +127,9 @@ section:first-of-type{padding-top:24px}
 .hero h1 em{font-style:normal;color:#2997FF}
 .hero .sub{font-size:17px;color:rgba(255,255,255,.66);margin-top:20px;line-height:1.66;letter-spacing:-.008em}
 .hero .sub b{color:#fff;font-weight:600}
+.hero .sub .hl{
+  background:#FACC15;color:#0F172A;font-weight:800;padding:2px 8px;border-radius:6px;
+  letter-spacing:-.01em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin-top:26px;font-size:13px;color:rgba(255,255,255,.5)}
 .hero .chip{padding:0;background:none;border:0;display:flex;align-items:center;gap:7px}
 .hero .chip::before{content:'';width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.32)}
@@ -101,6 +162,10 @@ section:first-of-type{padding-top:24px}
 /* ── 문제 제기 ── */
 .cost-row{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
 .cost{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.cost.hot{background:linear-gradient(160deg,#FFFBEA 0%,#FFFFFF 78%);box-shadow:0 0 0 1.5px rgba(250,204,21,.75),var(--shadow)}
+.cost.hot .v{color:#0F172A}
+.cost.hot .v em{font-style:normal;display:inline-block;background:#FACC15;border-radius:8px;padding:0 6px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
 .cost .k{font-size:13px;color:var(--muted);letter-spacing:-.01em}
 .cost .v{font-size:30px;font-weight:700;margin-top:8px;color:var(--ink);letter-spacing:-.025em;line-height:1.15}
 .cost .s{font-size:12.5px;color:var(--muted2);margin-top:8px;line-height:1.5}
@@ -172,6 +237,7 @@ select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0
 .apply .grid2{grid-template-columns:1fr;gap:0}
 @media (min-width:600px){.apply .grid2{grid-template-columns:1fr 1fr;gap:12px}}
 .calc-out{margin-top:22px;border-radius:20px;background:var(--bg);padding:22px}
+.paycard{background:linear-gradient(180deg,#FFFCF0 0%,#FFFFFF 62%)}
 .calc-out .row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;color:var(--muted);padding:11px 0;border-bottom:.5px solid var(--hair)}
 .calc-out .row span{min-width:0}
 .calc-out .row b{font-weight:600;color:var(--ink);flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -193,14 +259,43 @@ select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0
 .sms-preview textarea{min-height:150px;resize:vertical;font-size:14px;line-height:1.65;background:var(--bg)}
 .sms-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .sms-actions .btn{flex:1 1 0;min-width:0;font-size:15px;padding:14px 12px;white-space:nowrap}
+/* ── 신청 카드 — 딥네이비 다크 톤 ── */
+.apply{
+  margin-top:22px;border-radius:20px;padding:24px;color:#E2E8F0;
+  background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%);
+  box-shadow:0 24px 50px -28px rgba(15,23,42,.9),0 0 0 1px rgba(15,23,42,.08)}
+.apply h3{color:#fff}
+.apply .s{color:#CBD5E1}
+.apply .s b{color:#fff}
+.apply .small{color:#CBD5E1}
+.apply .small b{color:#fff}
+.apply .slabel{display:block;margin-bottom:6px;font-weight:700;color:#E2E8F0}
+.apply .field label{color:#E2E8F0}
+.apply .field .hint{color:#94A3B8}
+.apply input[type=text],.apply input[type=tel],.apply select,.apply textarea{
+  background-color:#fff;color:#0F172A;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.apply input::placeholder,.apply textarea::placeholder{color:#94A3B8}
+.apply select{background-repeat:no-repeat;background-position:right 17px center;padding-right:42px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='8' fill='none'%3E%3Cpath d='M1 1.4L6.5 6.9L12 1.4' stroke='%230F172A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.apply input:focus,.apply select:focus,.apply textarea:focus{box-shadow:0 0 0 3px rgba(250,204,21,.55)}
+.apply .btn{background:#FACC15;color:#0B1220}
+.apply .btn:active{background:#EAB308;color:#0B1220}
+.apply .btn.on-card{background:rgba(255,255,255,.10);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.apply .btn.on-card:active{background:rgba(255,255,255,.18);color:#fff}
+.apply .error{background:rgba(239,68,68,.16);color:#FCA5A5;box-shadow:inset 0 0 0 1px rgba(239,68,68,.38)}
+.apply dialog,.apply .dlg{color:var(--ink)}
+@media (max-width:600px){
+  .apply{padding:20px}
+}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);background:#1D1D1F;color:#fff;font-size:14px;padding:13px 20px;border-radius:980px;opacity:0;pointer-events:none;transition:.28s var(--ease);z-index:60;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ── 오퍼 ── */
 .tiers{display:grid;gap:14px;margin-top:24px;align-items:stretch}
 .tier{background:#fff;border-radius:24px;padding:30px;box-shadow:var(--shadow);position:relative}
-.tier.best{background:#1D1D1F;color:#fff}
-.tier .flag{position:absolute;top:24px;right:26px;color:#2997FF;font-size:12px;font-weight:600}
+.tier.best{background:#1D1D1F;color:#fff;box-shadow:0 0 0 2px #2563EB,0 26px 54px -28px rgba(15,23,42,.75)}
+.tier .flag{position:absolute;top:-11px;right:22px;background:#FACC15;color:#0F172A;font-size:11.5px;font-weight:800;
+  letter-spacing:-.01em;padding:6px 12px;border-radius:999px;box-shadow:0 8px 18px -8px rgba(250,204,21,.85)}
 .tier .nm{font-size:14px;font-weight:600;color:var(--muted)}
 .tier.best .nm{color:rgba(255,255,255,.6)}
 .tier .pr{font-size:34px;font-weight:700;margin-top:10px;letter-spacing:-.025em;line-height:1.1}
@@ -217,7 +312,7 @@ select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0
 .tier.best .note{color:rgba(255,255,255,.45)}
 
 /* ── 데모 / 영상 (다크 섹션) ── */
-.dark{background:#1D1D1F;color:#fff;padding:64px 0}
+.dark{background:#1D1D1F;color:#fff;padding:20px 0}
 .dark .eyebrow{color:#2997FF}
 .dark .h2{color:#fff}
 .dark .lead{color:rgba(255,255,255,.62)}
@@ -276,11 +371,12 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
   .hero{padding:48px 0 76px}
   .hero h1{font-size:62px;margin-top:44px;letter-spacing:-.02em;line-height:1.2}
   .hero .sub{font-size:21px;max-width:680px;line-height:1.6}
-  section{padding:88px 0}
+  section{padding:28px 0}
+  .dark{padding:28px 0}
   .h2{font-size:42px}
   .lead{font-size:19px}
   .card{padding:40px}
-  .cost-row{grid-template-columns:repeat(3,1fr)}
+  .cost-row{grid-template-columns:repeat(2,1fr)}
   .tiers{grid-template-columns:repeat(3,1fr)}
   .demo-wrap{grid-template-columns:1fr 1fr;align-items:center}
   .sticky{display:none}
@@ -314,10 +410,10 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       <span><b style="font-weight:600;letter-spacing:.1em;font-size:12px;color:rgba(255,255,255,.8)">KINGS INC.</b> · 5인 미만 치과 전용</span>
     </div>
     <h1>신입 데스크가 나가도, <br><em>3일이면</em> 다시 굴러갑니다.</h1>
-    <p class="sub">말로 가르치던 접수·예약·수납을 문서·영상·퀴즈로. <b>자료 수령 후 2주 납품</b>, 5인 미만 치과 전용 데스크 인수인계 OS. 원장님 <b>90분 화상 인터뷰</b> 한 번이면 시작되고, 전국 어디서나 화상으로 진행합니다.</p>
+    <p class="sub">말로 가르치던 접수·예약·수납을 문서·영상·퀴즈로. <b>자료 수령 후 2주 납품</b>, <span class="hl">5인 미만 치과 전용 데스크 인수인계 OS.</span> 원장님 <b>90분 화상 인터뷰</b> 한 번이면 시작되고, 전국 어디서나 화상으로 진행합니다.</p>
     <div class="chips">
       <span class="chip">자료 수령 후 2주 납품</span>
-      <span class="chip">론칭가 <b>190만 원</b></span>
+      <span class="chip">론칭가 <b class="kt">190만 원</b></span>
       <span class="chip">전국 <b>화상 점검</b></span>
       <span class="chip">환자 개인정보 <b>0건</b></span>
     </div>
@@ -340,6 +436,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       <div class="cost"><div class="k">구인광고 1회</div><div class="v">13.5~95만 원</div><div class="s">덴탈잡 7일 배너 기준(2주 게재 시 27만 원~)</div></div>
       <div class="cost"><div class="k">원장님 교육시간</div><div class="v">40~60시간</div><div class="s">신입 1명, 하루 1시간 × 2~3개월 (가정)</div></div>
       <div class="cost"><div class="k">간호조무사 응시생</div><div class="v">-25%</div><div class="s">2020년 4만2,153명 → 2023년 3만1,461명</div></div>
+      <div class="cost hot"><div class="k">다시 뽑는 데 드는 돈 · 1회</div><div class="v"><em>500~1,300만 원</em></div><div class="s">원장님 교육 40~60시간이 또 붙습니다 (본 계산용 가정값)</div></div>
     </div>
     <div class="quote-card">
       “3월에 뽑은 데스크 직원이 어제 갑자기 한 달만 더 다니고 그만두겠다고 함… 원장이 접수까지 봐야 할 판”
@@ -361,7 +458,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
 <section id="demo" class="dark" style="scroll-margin-top:12px">
   <div class="wrap">
     <div class="eyebrow">먼저 직접 보세요</div>
-    <h2 class="h2">실제 병원에 들어가는 시스템, 1분이면 확인됩니다</h2>
+    <h2 class="h2">실제 병원에 들어가는 시스템, <span class="kt">1분</span>이면 확인됩니다</h2>
     <p class="lead">체크박스·매뉴얼·퀴즈·현황판이 실제로 동작하는 데모입니다. 설치도, 회원가입도 없습니다.</p>
     <p class="lead" style="margin-top:10px;font-size:14px;color:rgba(255,255,255,.5)">(프로 구성 기준 전체 체험 · 스타터는 매뉴얼·온보딩·채용 키트 제공)</p>
     <div class="demo-wrap">
@@ -370,7 +467,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
           <source src="video/demo.mp4?v=5" type="video/mp4">
           브라우저가 영상을 지원하지 않습니다. <a href="video/demo.mp4">영상 내려받기</a>
         </video>
-        <div class="video-cap">30초 시연 — 온보딩 로드맵 → 매뉴얼 → 퀴즈 → 현황판</div>
+        <div class="video-cap"><b class="kt">30초</b> 시연 — 온보딩 로드맵 → 매뉴얼 → 퀴즈 → 현황판</div>
       </div>
       <div class="video-side">
         <h3>체험 데모 열기</h3>
@@ -391,7 +488,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
 <section id="offer" style="scroll-margin-top:12px">
   <div class="wrap">
     <div class="eyebrow">「데스크 인수인계 OS」 · 자료 수령 후 2주 납품</div>
-    <h2 class="h2">말로 가르치던 데스크 업무, <br>2주면 문서가 됩니다</h2>
+    <h2 class="h2">말로 가르치던 데스크 업무, <br><span class="mark">2주</span>면 문서가 됩니다</h2>
     <p class="lead">첫 3곳은 론칭가로 진행합니다. 이유는 하나입니다 — 매출이 아니라 <b>사례</b>가 먼저 필요하기 때문입니다.</p>
     <div class="tiers">
       <div class="tier">
@@ -433,13 +530,13 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         <div class="note">언제든 중단 가능</div>
       </div>
     </div>
-    <div class="card" style="margin-top:14px">
+    <div class="card paycard" style="margin-top:14px">
       <div class="small" style="font-size:12.5px;color:var(--ink2)">
         <b>결제·보증</b><br>
         · 선금 50% / 납품 시 잔금 50% · 킹스 주식회사 세금계산서 발행 · 계좌이체(수수료 0원)<br>
         · 선금·잔금 금액 — 스타터 각 <b>950,000원</b>(VAT 별도, VAT 포함 실입금액 1,045,000원) / 프로 각 <b>1,450,000원</b>(VAT 별도, VAT 포함 실입금액 1,595,000원)<br>
-        · 납품 후 <b>14일 내 수정 2회 포함</b> (추가 수정은 월 운영에 포함)<br>
-        · 3개월 내 신입이 1개월 안에 퇴사하면 <b>1회 무상 재작업 + 퇴사 사유 분석 리포트</b><br>
+        · 납품 후 <b class="mark">14일 내 수정 2회 포함</b> (추가 수정은 월 운영에 포함)<br>
+        · 3개월 내 신입이 1개월 안에 퇴사하면 <b class="mark">1회 무상 재작업 + 퇴사 사유 분석 리포트</b><br>
         · 템플릿만 먼저 필요하시면 <b>치과 데스크 SOP 6종 템플릿 4.9만 원</b>으로 시작하실 수 있습니다 (문자에 “템플릿”이라고 적어 주세요)
       </div>
     </div>
@@ -447,15 +544,15 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
 </section>
 
 <!-- 안전선 -->
-<section>
+<section class="sec-safe">
   <div class="wrap">
     <div class="eyebrow">지키는 선</div>
     <h2 class="h2">병원을 상대하되, 환자와 노무는 건드리지 않습니다</h2>
     <p class="lead">이 상품은 <b>병원 안에서 쓰는 직원 교육 자료</b>입니다. 아래 네 가지는 계약서에 명시합니다.</p>
     <div class="safe">
       <ul>
-        <li><span class="b x">×</span><div><b>환자 개인정보 수집 0건</b> — 이름·연락처·차트·진료내역을 받지 않습니다. 리콜 명단은 병원 EMR에서 병원이 직접 발송합니다.</div></li>
-        <li><span class="b x">×</span><div><b>환자에게 보이는 콘텐츠 0건</b> — 블로그·체험단 후기·리뷰 답글·할인 이벤트·플레이스 문구는 만들지 않습니다(의료광고 규제 영역).</div></li>
+        <li><span class="b x">×</span><div><b>환자 개인정보 수집 <span class="zero">0건</span></b> — 이름·연락처·차트·진료내역을 받지 않습니다. 리콜 명단은 병원 EMR에서 병원이 직접 발송합니다.</div></li>
+        <li><span class="b x">×</span><div><b>환자에게 보이는 콘텐츠 <span class="zero">0건</span></b> — 블로그·체험단 후기·리뷰 답글·할인 이벤트·플레이스 문구는 만들지 않습니다(의료광고 규제 영역).</div></li>
         <li><span class="b x">×</span><div><b>노무 문서 작성 대행 제외</b> — 취업규칙·근로계약서·임금대장은 작성하지 않습니다.</div></li>
         <li><span class="b">✓</span><div><b>하는 일</b> — 데스크 업무 절차서(SOP), 첫 3일 스크립트, 온보딩 체크리스트, 교육 영상, 퀴즈, 채용공고 문구 정리. 전부 병원 내부 문서입니다.</div></li>
       </ul>
@@ -472,27 +569,24 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         <li>원장 교육 40~60시간, 재채용 1회 500~1,300만 원 — 본 계산용 가정값(병원마다 다르므로 상담에서 원장님 숫자로 재계산)</li>
       </ul>
     </details>
-
-    <a class="cue" href="#diag" data-scroll>
-      <span class="cue-k">마지막</span>
-      <span class="cue-t"><b>3분이면 끝납니다 — 12문항 진단부터</b>자가진단 · 재채용 손실 계산기 · 전국 30분 무료 화상 점검 신청이 한 화면에 이어집니다</span>
-      <span class="cue-a" aria-hidden="true">↓</span>
-    </a>
   </div>
 </section>
 
 <!-- 진단 -->
 <section id="diag" style="scroll-margin-top:12px">
   <div class="wrap">
-    <div class="card">
-      <div class="diag-head">
-        <div>
-          <div class="eyebrow">무료 자가진단</div>
-          <h2 class="h2">신입 데스크 3개월 생존 체크리스트</h2>
+    <div class="card diag-card">
+      <div class="diag-hook">
+        <div class="dh-top">
+          <span class="dh-badge">무료 1분 진단 · 연락처 입력 없음</span>
         </div>
-        <div class="diag-prog"><div class="n"><span id="ansN">0</span>/12</div><div class="l">답한 문항</div></div>
+        <h2 class="dh-q">우리 치과는 데스크 한 명 나가면 얼마 손해일까?</h2>
+        <p class="dh-kicker"><b>신입 데스크 3개월 생존 체크리스트</b> · 12문항 · 결과는 화면에서 바로</p>
+        <div class="dh-foot">
+          <div class="diag-prog"><div class="n"><span id="ansN">0</span> <i>/12</i></div><div class="l">답한 문항</div></div>
+        </div>
       </div>
-      <p class="lead">12문항, 3분이면 끝납니다. 정답은 없습니다 — <b>지금 상태 그대로</b> 눌러 주세요. 결과는 화면 아래에서 바로 나옵니다.</p>
+      <p class="lead">정답은 없습니다 — <b>지금 상태 그대로</b> 눌러 주세요. 결과는 화면 아래에서 바로 나옵니다.</p>
       <div class="pbar"><i id="ansBar"></i></div>
       <div id="qlist"></div>
 
@@ -599,7 +693,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
             </select>
           </div>
           <div class="field">
-            <label for="fPhone">받으실 번호 <span class="hint">(선택)</span></label>
+            <label for="fPhone">받으실 번호</label>
             <input type="tel" id="fPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="off">
           </div>
         </div>
@@ -610,7 +704,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         </div>
         <p class="small" style="margin-top:10px">문자를 보내는 것도, 전화를 거는 것도 <b>원장님 손에서</b> 이뤄집니다. 저희가 먼저 연락드리지 않습니다.</p>
         <div class="sms-preview" id="smsPreview">
-          <label class="small" for="smsBody" style="display:block;margin-bottom:6px;font-weight:700;color:var(--ink2)">보낼 문자 내용 (수정 가능)</label>
+          <label class="small slabel" for="smsBody">보낼 문자 내용 (수정 가능)</label>
           <textarea id="smsBody" data-testid="sms-body"></textarea>
           <div class="sms-actions">
             <a class="btn" id="smsLink" data-testid="sms-link" href="#">문자 앱 열기</a>
