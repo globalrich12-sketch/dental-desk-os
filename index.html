@@ -366,8 +366,8 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     <p class="lead" style="margin-top:10px;font-size:14px;color:rgba(255,255,255,.5)">(프로 구성 기준 전체 체험 · 스타터는 매뉴얼·온보딩·채용 키트 제공)</p>
     <div class="demo-wrap">
       <div class="video-box">
-        <video controls playsinline preload="metadata" poster="video/poster.jpg?v=4" data-testid="demo-video">
-          <source src="video/demo.mp4?v=4" type="video/mp4">
+        <video autoplay muted loop playsinline controls preload="auto" poster="video/poster.jpg?v=5" data-testid="demo-video" aria-label="30초 시연 영상 (자동재생·반복)">
+          <source src="video/demo.mp4?v=5" type="video/mp4">
           브라우저가 영상을 지원하지 않습니다. <a href="video/demo.mp4">영상 내려받기</a>
         </video>
         <div class="video-cap">30초 시연 — 온보딩 로드맵 → 매뉴얼 → 퀴즈 → 현황판</div>
@@ -1005,6 +1005,42 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     });
     d.addEventListener('click', function(e){ if(e.target === d){ d.close ? d.close() : d.removeAttribute('open'); } });
   });
+})();
+</script>
+<script>
+/* 시연 영상: 접속 즉시 자동재생 + 무한반복 (모바일 자동재생 정책 보강) */
+(function(){
+  var v = document.querySelector('[data-testid="demo-video"]');
+  if(!v) return;
+  var userPaused = false;
+  function tryPlay(){
+    if(userPaused) return;
+    try{
+      var pr = v.play();
+      if(pr && typeof pr.catch === 'function'){ pr.catch(function(){}); }
+    }catch(err){ /* 저전력 모드 등 재생 거부 — 조용히 무시 */ }
+  }
+  /* 사용자가 일시정지 버튼을 누르면 다시 자동재생하지 않는다
+     (탭·앱이 백그라운드로 가서 생기는 pause는 사용자 조작이 아니므로 제외) */
+  v.addEventListener('pause', function(){ if(!v.ended && !document.hidden){ userPaused = true; } });
+  v.addEventListener('play', function(){ userPaused = false; });
+  /* 로드 즉시 */
+  if(v.readyState >= 2){ tryPlay(); }
+  else { v.addEventListener('loadeddata', tryPlay, {once:true}); }
+  /* 탭으로 돌아왔을 때 */
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ tryPlay(); } });
+  /* 모바일: 첫 터치·스크롤에서 한 번 더 시도 */
+  function once(){ tryPlay(); }
+  window.addEventListener('touchstart', once, {passive:true, once:true});
+  window.addEventListener('pointerdown', once, {passive:true, once:true});
+  /* 영역이 화면에 들어올 때 */
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ tryPlay(); } });
+    }, {threshold:0.2}).observe(v);
+  } else {
+    tryPlay();
+  }
 })();
 </script>
 </body>
