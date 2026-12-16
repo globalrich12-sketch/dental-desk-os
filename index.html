@@ -1107,10 +1107,17 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       if(ok){ applyOk(); } else { applyFail(); }
     }
 
+    /* Web3Forms 는 OPTIONS(preflight)를 받지 않으므로 JSON 대신 FormData(단순 요청)로 보낸다.
+       Content-Type 을 직접 지정하지 않아야 브라우저가 preflight 를 보내지 않는다. */
+    var fd = new FormData();
+    Object.keys(payload).forEach(function(k){
+      if(payload[k] !== undefined && payload[k] !== null) fd.append(k, String(payload[k]));
+    });
+
     fetch(APPLY_ENDPOINT, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify(payload),
+      headers: {'Accept': 'application/json'},
+      body: fd,
       signal: ctl ? ctl.signal : undefined
     }).then(function(res){
       return res.text().then(function(text){
