@@ -272,6 +272,7 @@ select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0
 .sms-preview textarea{min-height:150px;resize:vertical;font-size:14px;line-height:1.65;background:var(--bg)}
 .sms-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .sms-actions .btn{flex:1 1 0;min-width:0;font-size:15px;padding:14px 12px;white-space:nowrap}
+.sms-actions .btn.wide{flex:1 1 100%;width:100%}
 /* 모바일: 긴 버튼 문구가 깨지지 않게 세로 배치 */
 @media (max-width:560px){
   .sms-actions{flex-direction:column}
@@ -728,10 +729,9 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         </div>
         <div class="error" id="applyError" role="alert"></div>
         <div class="sms-actions">
-          <button class="btn" id="makeSms" data-testid="make-sms">화상 점검 신청 접수</button>
-          <button class="btn on-card" id="callBtn" data-testid="call-btn">전화하기</button>
+          <button class="btn wide" id="makeSms" data-testid="make-sms">화상 점검 신청 접수</button>
         </div>
-        <p class="small" style="margin-top:10px">문자를 보내는 것도, 전화를 거는 것도 <b>원장님 손에서</b> 이뤄집니다. 저희가 먼저 연락드리지 않습니다.</p>
+        <p class="small" style="margin-top:10px">문자를 보내는 것도, 연락을 드리는 것도 <b>원장님 손에서</b> 이뤄집니다. 저희가 먼저 연락드리지 않습니다.</p>
         <div class="sms-preview" id="smsPreview">
           <label class="small slabel" for="smsBody">보낼 문자 내용 (수정 가능)</label>
           <textarea id="smsBody" data-testid="sms-body"></textarea>
@@ -801,8 +801,8 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
 <div class="toast" id="toast">복사했습니다</div>
 
 <div class="sticky" id="sticky">
-  <a class="btn sm" href="#diag" data-scroll>진단하기</a>
-  <a class="btn on-card sm" href="tel:01029400177">전화 문의</a>
+  <a class="btn sm" href="#diag" data-scroll>1분 진단하기</a>
+  <a class="btn on-card sm" href="#apply" data-scroll>화상 점검 신청</a>
 </div>
 
 <script>
@@ -1064,7 +1064,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     el.addEventListener('input', function(){ if(smsPreview.classList.contains('on')) buildSms(); });
   });
 
-  document.getElementById('callBtn').addEventListener('click', function(){
+  document.getElementById('callBtn') && document.getElementById('callBtn').addEventListener('click', function(){
     window.location.href = 'tel:' + PHONE;
   });
 
