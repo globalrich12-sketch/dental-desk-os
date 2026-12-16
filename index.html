@@ -129,9 +129,11 @@ section#diag{padding-top:20px}
   word-break:keep-all;overflow-wrap:break-word}
 .hero .sub b{color:#fff;font-weight:600}
 .hero .sub .hl{
+  display:inline-block;white-space:nowrap;margin:2px 0 4px;
   background:#FACC15;color:#0F172A;font-weight:800;padding:2px 8px;border-radius:6px;
   letter-spacing:-.01em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .hero .sub .nw{white-space:nowrap}
+.hero .sub .sub2{display:block;margin-top:16px}
 .hero .sub br.m{display:none}
 /* 모바일: 문장 흐름 단위로 끊고, 노랑 형광 블록은 한 덩어리로 유지 */
 @media (max-width:759px){
@@ -435,7 +437,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       <span><b style="font-weight:600;letter-spacing:.1em;font-size:12px;color:rgba(255,255,255,.8)">KINGS INC.</b> · 5인 미만 치과 전용</span>
     </div>
     <h1>신입 데스크가 나가도, <br><em>3일이면</em> 다시 굴러갑니다.</h1>
-    <p class="sub"><span class="nw">말로 가르치던 접수·예약·수납을</span><br class="m"> 문서·영상·퀴즈로. <span class="nw"><b>자료 수령 후 2주 내 납품</b>,</span><br class="m"> <span class="hl nw">5인 미만 치과 전용 데스크 인수인계 OS</span><br>원장님 <b>90분 화상 인터뷰</b><br class="m"> 한 번이면 시작되고<br>전국 어디서나 화상으로 진행합니다.</p>
+    <p class="sub"><span class="hl nw">5인 미만 치과 전용 데스크 인수인계 OS</span><br>말로 가르치던 접수·예약·수납 교육을<br>문서·영상·퀴즈로 시스템화<br>자료 수령 후 2주 내 납품<span class="sub2">원장님 <b>90분 화상 인터뷰</b><br class="m"> 한 번이면 시작되고<br>전국 어디서나 화상으로 진행합니다.</span></p>
     <div class="chips">
       <span class="chip">자료 수령 후 2주 내 납품</span>
       <span class="chip">론칭가 <b class="kt">190만 원</b></span>
@@ -471,6 +473,17 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       “개원 후 그리고 폐업할 때까지 최대 스트레스는 ‘직원’이다”
       <span class="src">개원일지 · 브런치</span>
     </div>
+    <details class="src">
+      <summary>자료출처</summary>
+      <ul>
+        <li>덴탈잡 7일 배너 13.5 / 21 / 40 / 95만 원 — 공식 가격표를 옮긴 2차 자료(2026-11-23 확인)</li>
+        <li>간호조무사 국시 응시생 2020년 4만2,153명 → 2023년 3만1,461명 — 데일리덴탈</li>
+        <li>치과 간호조무사·위생사 월 215~250만 원, 세후 연봉 3,000~3,500만 원 — 모간무·알바몬·워크넷 공고</li>
+        <li>컨설팅 원포인트 진단 150만 원, 토탈 최소 3개월·“중간관리자 한 명 월급” — 덴키·세마컨설팅 요금 페이지</li>
+        <li>“개업 후 최대 애로 = 직원 구하기” — 서울S치과 서준석 원장 인터뷰(위키트리)</li>
+        <li>원장 교육 40~60시간, 재채용 1회 500~1,300만 원 — 본 계산용 가정값(병원마다 다르므로 상담에서 원장님 숫자로 재계산)</li>
+      </ul>
+    </details>
     <a class="cue" href="#demo" data-scroll>
       <span class="cue-k">다음</span>
       <span class="cue-t"><b>실제 데스크에 들어가는 화면 먼저 보기</b>30초 시연 영상으로 로드맵·매뉴얼·퀴즈·현황판을 먼저 보여드립니다</span>
@@ -585,17 +598,6 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       </ul>
     </div>
 
-    <details class="src">
-      <summary>숫자의 출처 (그대로 확인하실 수 있습니다)</summary>
-      <ul>
-        <li>덴탈잡 7일 배너 13.5 / 21 / 40 / 95만 원 — 공식 가격표를 옮긴 2차 자료(2026-11-23 확인)</li>
-        <li>간호조무사 국시 응시생 2020년 4만2,153명 → 2023년 3만1,461명 — 데일리덴탈</li>
-        <li>치과 간호조무사·위생사 월 215~250만 원, 세후 연봉 3,000~3,500만 원 — 모간무·알바몬·워크넷 공고</li>
-        <li>컨설팅 원포인트 진단 150만 원, 토탈 최소 3개월·“중간관리자 한 명 월급” — 덴키·세마컨설팅 요금 페이지</li>
-        <li>“개업 후 최대 애로 = 직원 구하기” — 서울S치과 서준석 원장 인터뷰(위키트리)</li>
-        <li>원장 교육 40~60시간, 재채용 1회 500~1,300만 원 — 본 계산용 가정값(병원마다 다르므로 상담에서 원장님 숫자로 재계산)</li>
-      </ul>
-    </details>
   </div>
 </section>
 
