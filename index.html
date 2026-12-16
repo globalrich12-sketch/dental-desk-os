@@ -723,15 +723,15 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
             </select>
           </div>
           <div class="field">
-            <label for="fPhone">받으실 번호</label>
-            <input type="tel" id="fPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="off">
+            <label for="fPhone">받으실 번호 <span class="hint">(필수)</span></label>
+            <input type="tel" id="fPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="off" data-testid="f-phone" required aria-required="true">
           </div>
         </div>
         <div class="error" id="applyError" role="alert"></div>
         <div class="sms-actions">
           <button class="btn wide" id="makeSms" data-testid="make-sms">화상 점검 신청 접수</button>
         </div>
-        <p class="small" style="margin-top:10px">문자를 보내는 것도, 연락을 드리는 것도 <b>원장님 손에서</b> 이뤄집니다. 저희가 먼저 연락드리지 않습니다.</p>
+        <p class="small" style="margin-top:10px">접수해 주시면 <b>평일 10:00~16:30 내 순서대로</b> 연락드립니다.</p>
         <div class="sms-preview" id="smsPreview">
           <label class="small slabel" for="smsBody">보낼 문자 내용 (수정 가능)</label>
           <textarea id="smsBody" data-testid="sms-body"></textarea>
@@ -744,7 +744,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
   </div>
     <a class="cue back" href="#offer" data-scroll>
       <span class="cue-k">위로</span>
-      <span class="cue-t"><b>190만 원 구성 다시 보기</b>가격 3단과 30초 시연 영상 · 데모도 다시 열 수 있습니다</span>
+      <span class="cue-t"><b>시스템 구축 플랜 다시 보기</b>가격 3단과 30초 시연 영상 · 데모도 다시 열 수 있습니다</span>
       <span class="cue-a" aria-hidden="true">↑</span>
     </a>
   </div>
@@ -754,9 +754,8 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
 
 <footer>
   <div class="wrap">
-    <div class="biz"><span class="nw">킹스 주식회사 (KINGS INC.)</span> | <span class="nw">대표 서경하</span> | <span class="nw">사업자등록번호 <span class="nw">626-81-01149</span></span> | <span class="nw">문의 <span class="nw">010-2940-0177</span></span></div>
+    <div class="biz"><span class="nw">킹스 주식회사 (KINGS INC.)</span> · <span class="nw">문의 laces@kakao.com</span></div>
     <div class="info">
-      경기도 김포시 김포한강9로75번길 142, 1동 419호(구래동)<br>
       <b>전국 화상(비대면) 미팅</b> — Zoom · Google Meet · 네이버 웨일온<br>
       상담·미팅은 화상 또는 전화로 진행합니다. 사무실에 오실 필요 없이 상담·계약·인터뷰까지 비대면으로 끝납니다.
     </div>
@@ -780,7 +779,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       <li><b>저작권</b> — 납품 문서의 사용권은 해당 병원 내부 사용에 한정되며, 재판매·외부 배포는 금지합니다.</li>
       <li><b>분쟁</b> — 분쟁은 상호 협의로 해결하고, 관할 법원은 민사소송법이 정한 법원으로 합니다.</li>
     </ol>
-    <div class="eff">시행일 2026-12-15 · 문의 010-2940-0177</div>
+    <div class="eff">시행일 2026-12-15 · 문의 laces@kakao.com</div>
   </div>
 </dialog>
 
@@ -792,7 +791,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       <li><b>받는 정보</b> — 문자·전화로 상담을 신청하시면 병원명·성함·연락처를 받습니다. 상담·견적·계약 이행 목적으로만 사용하며, 그 밖의 목적으로 쓰지 않습니다.</li>
       <li><b>보유 기간</b> — 상담만 진행한 경우 상담 종료 후 3개월 내 파기, 계약한 경우 관련 법령(전자상거래법·국세기본법)이 정한 기간 동안 보관합니다.</li>
       <li><b>제3자 제공·처리 위탁</b> — 하지 않습니다.</li>
-      <li><b>개인정보 보호책임자</b> — 대표 서경하 (010-2940-0177). 언제든지 열람·정정·삭제를 요청할 수 있습니다.</li>
+      <li><b>개인정보 보호책임자</b> — 킹스 주식회사 (문의 laces@kakao.com). 언제든지 열람·정정·삭제를 요청할 수 있습니다.</li>
     </ol>
     <div class="eff">시행일 2026-12-15</div>
   </div>
@@ -1037,12 +1036,33 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     return body;
   }
 
+  /* 번호 검증: 숫자만 남겨 8~11자리(휴대폰·유선·대표번호)인지 확인 */
+  function phoneDigits(v){ return (v || '').replace(/[^0-9]/g, ''); }
+  function validPhone(v){
+    var d = phoneDigits(v);
+    return /^(0[0-9]{7,10})$/.test(d) || /^(1[5-9][0-9]{5,7})$/.test(d);
+  }
+
   document.getElementById('makeSms').addEventListener('click', function(){
     var hospital = document.getElementById('fHospital').value.trim();
     if(!hospital){
-      applyError.innerHTML = '<b>병원명이 비어 있습니다.</b> 문자에 들어갈 병원명을 먼저 적어 주세요. (성함·번호는 선택입니다)';
+      applyError.innerHTML = '<b>병원명이 비어 있습니다.</b> 문자에 들어갈 병원명을 먼저 적어 주세요. (성함은 선택입니다)';
       applyError.classList.add('on');
       document.getElementById('fHospital').focus();
+      return;
+    }
+    var phoneInput = document.getElementById('fPhone');
+    var phoneVal = phoneInput.value.trim();
+    if(!phoneVal){
+      applyError.innerHTML = '<b>연락받으실 번호가 비어 있습니다.</b> 접수하려면 연락 가능한 번호를 적어 주세요. (예: 010-1234-5678)';
+      applyError.classList.add('on');
+      phoneInput.focus();
+      return;
+    }
+    if(!validPhone(phoneVal)){
+      applyError.innerHTML = '<b>번호 형식이 올바르지 않습니다.</b> 010-1234-5678처럼 숫자 8~11자리로 다시 적어 주세요.';
+      applyError.classList.add('on');
+      phoneInput.focus();
       return;
     }
     applyError.classList.remove('on');
