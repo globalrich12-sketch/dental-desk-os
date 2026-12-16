@@ -129,6 +129,15 @@ section.panel.on{display:block;animation:fade .3s var(--ease)}
 .sop-card .go{margin-left:auto;flex:0 0 auto;font-size:12.5px;color:var(--muted2);text-align:right;line-height:1.3;letter-spacing:-.01em}
 .sop-card[aria-expanded="true"] .go{color:var(--blue)}
 .sop-card[aria-expanded="true"] .no{color:var(--blue)}
+.sop-card .lock{flex:0 0 auto;font-size:12.5px;line-height:1;opacity:.9;margin-left:-2px}
+.sop-card[data-locked="1"][aria-expanded="true"] .lock{opacity:1}
+/* 잠금 카드 — 인터뷰 후 맞춤 제작 안내 */
+.sop-lock .lt{font-size:14.5px;font-weight:600;letter-spacing:-.02em;line-height:1.62;margin-top:14px}
+.sop-lock .ld{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.7}
+.sop-lock .btn{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;
+  padding:13px 20px;border-radius:980px;font-size:14.5px;font-weight:600;
+  background:var(--blue);color:#fff;text-decoration:none}
+.sop-lock .btn:active{background:var(--blue-d)}
 .sop-detail{
   background:var(--bg);border-radius:18px;overflow:hidden;
   display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--ease);
@@ -170,6 +179,25 @@ section.panel.on{display:block;animation:fade .3s var(--ease)}
 .explain b{font-weight:600}
 .q.sent .explain{display:block}
 .quiz-actions{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+/* 6~20번 문항 — 납품본(잠금) */
+.quiz-locked{margin-top:26px;padding-top:22px;border-top:.5px solid var(--hair)}
+.quiz-locked .ql-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.quiz-locked .ql-num{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--muted2);
+  background:var(--fill);border-radius:8px;padding:4px 8px;letter-spacing:.02em}
+.quiz-locked .ql-t{font-size:13px;color:var(--muted);letter-spacing:-.01em}
+.quiz-locked .ql-t b{color:var(--ink)}
+.quiz-locked .ql-list{margin-top:12px;padding-left:0;list-style:none;
+  counter-reset:ql;columns:1}
+.quiz-locked .ql-list li{counter-increment:ql;position:relative;padding:9px 0 9px 30px;
+  font-size:13.5px;line-height:1.6;color:var(--muted);letter-spacing:-.01em;
+  border-bottom:.5px dashed var(--hair)}
+.quiz-locked .ql-list li:last-child{border-bottom:0}
+.quiz-locked .ql-list li::before{content:counter(ql,decimal-leading-zero);position:absolute;left:0;top:11px;
+  font-size:11px;font-weight:700;color:var(--muted2);letter-spacing:0;font-variant-numeric:tabular-nums}
+.quiz-locked .ql-list li::after{content:none}
+.quiz-locked .ql-lock{margin-top:14px;background:var(--fill);border-radius:12px;padding:13px 15px;
+  font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.6}
+.quiz-locked .ql-lock span{display:block;font-weight:400;color:var(--muted);margin-top:3px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:15px 22px;border-radius:14px;
   font-size:15px;font-weight:600;background:var(--blue);color:#fff;transition:.18s var(--ease);border:0;
@@ -302,7 +330,7 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
 
     <div class="phase">
       <div class="phase-h"><span class="d">1주</span><span class="t">같이 하기</span><span class="c">0/6</span></div>
-      <button class="task" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.5L4.5 9.5L10.5 2.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">접수 SOP 1종 읽고 첫 통화 10건 받기<span class="tag">옆에 앉아서, 끊지 말고 넘겨주기</span></span></button>
+      <button class="task" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.5L4.5 9.5L10.5 2.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">접수 매뉴얼 1종 읽고 첫 통화 10건 받기<span class="tag">옆에 앉아서, 끊지 말고 넘겨주기</span></span></button>
       <button class="task" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.5L4.5 9.5L10.5 2.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">예약 규칙표 보고 예약 5건<span class="tag">간격은 표에 있는 값만 사용</span></span></button>
       <button class="task" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.5L4.5 9.5L10.5 2.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">예약 변경·취소 3건 처리<span class="tag">대안 시간 2개 제시하는 문장 연습</span></span></button>
       <button class="task" aria-pressed="false"><span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.5L4.5 9.5L10.5 2.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">수납 옆에서 3회 보기<span class="tag">금액은 소리 내어 대조 — 이 습관이 차액을 막음</span></span></button>
@@ -347,30 +375,30 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
   <p class="note" style="margin-top:10px">※ 체크 상태는 이 브라우저에만 저장됩니다(데모용). 실제 납품본은 직원별 진척이 원장님 화면에 모입니다.</p>
 </section>
 
-<!-- ══════════ ② 표준 매뉴얼 SOP 12종 ══════════ -->
+<!-- ══════════ ② 표준 매뉴얼 12종 ══════════ -->
 <section class="panel" id="p-sop" role="tabpanel">
   <div class="card">
-    <div class="eyebrow">표준 매뉴얼 SOP 12종</div>
+    <div class="eyebrow">표준 매뉴얼 12종</div>
     <h2 class="h2">카드를 누르면, 절차와 문장이 열립니다</h2>
-    <p class="lead">원장님이 90분 인터뷰에서 말한 순서를 그대로 문서로 옮긴 샘플입니다. 병원마다 다른 값은 <b>[병원 확인]</b>으로 비워 두고, 첫 상담에서 원장님 숫자로 채웁니다.</p>
+    <p class="lead">원장님이 90분 인터뷰에서 말한 순서를 그대로 문서로 옮긴 샘플입니다. 병원마다 다른 값은 <b>[병원 확인]</b>으로 비워 두고, 첫 상담에서 우리 치과 실제 기준(시간·금액·규칙)으로 채웁니다. <b>01~03은 샘플이 그대로 열리고, 04~12는 인터뷰 후 우리 치과 기준으로 맞춤 제작됩니다.</b></p>
     <div class="sop-list" id="sopGrid">
       <button class="sop-card" data-sop="1" aria-expanded="false" data-testid="sop-1"><span class="no">01</span><span class="nm">접수</span><span class="go">전화·내원 첫 30초</span></button>
       <button class="sop-card" data-sop="2" aria-expanded="false" data-testid="sop-2"><span class="no">02</span><span class="nm">예약</span><span class="go">간격·정원 규칙</span></button>
       <button class="sop-card" data-sop="3" aria-expanded="false" data-testid="sop-3"><span class="no">03</span><span class="nm">예약 변경·취소</span><span class="go">빈자리 채우기</span></button>
-      <button class="sop-card" data-sop="4" aria-expanded="false" data-testid="sop-4"><span class="no">04</span><span class="nm">노쇼 처리</span><span class="go">기록이지 응징이 아님</span></button>
-      <button class="sop-card" data-sop="5" aria-expanded="false" data-testid="sop-5"><span class="no">05</span><span class="nm">수납</span><span class="go">금액·영수증 확인</span></button>
-      <button class="sop-card" data-sop="6" aria-expanded="false" data-testid="sop-6"><span class="no">06</span><span class="nm">카드·현금영수증</span><span class="go">차액 0원 마감</span></button>
-      <button class="sop-card" data-sop="7" aria-expanded="false" data-testid="sop-7"><span class="no">07</span><span class="nm">보험청구 준비</span><span class="go">누락 확인만</span></button>
-      <button class="sop-card" data-sop="8" aria-expanded="false" data-testid="sop-8"><span class="no">08</span><span class="nm">미수금 체크</span><span class="go">주 1회 목록화</span></button>
-      <button class="sop-card" data-sop="9" aria-expanded="false" data-testid="sop-9"><span class="no">09</span><span class="nm">전화응대</span><span class="go">첫 문장·모를 때</span></button>
-      <button class="sop-card" data-sop="10" aria-expanded="false" data-testid="sop-10"><span class="no">10</span><span class="nm">카톡·문자</span><span class="go">2시간 안에 답장</span></button>
-      <button class="sop-card" data-sop="11" aria-expanded="false" data-testid="sop-11"><span class="no">11</span><span class="nm">리콜</span><span class="go">병원이 직접 발송</span></button>
-      <button class="sop-card" data-sop="12" aria-expanded="false" data-testid="sop-12"><span class="no">12</span><span class="nm">마감·소독·재고</span><span class="go">3줄 노트</span></button>
+      <button class="sop-card" data-sop="4" data-locked="1" aria-expanded="false" data-testid="sop-4"><span class="no">04</span><span class="nm">노쇼 처리</span><span class="lock" aria-hidden="true">🔒</span><span class="go">기록이지 응징이 아님</span></button>
+      <button class="sop-card" data-sop="5" data-locked="1" aria-expanded="false" data-testid="sop-5"><span class="no">05</span><span class="nm">수납</span><span class="lock" aria-hidden="true">🔒</span><span class="go">금액·영수증 확인</span></button>
+      <button class="sop-card" data-sop="6" data-locked="1" aria-expanded="false" data-testid="sop-6"><span class="no">06</span><span class="nm">카드·현금영수증</span><span class="lock" aria-hidden="true">🔒</span><span class="go">차액 0원 마감</span></button>
+      <button class="sop-card" data-sop="7" data-locked="1" aria-expanded="false" data-testid="sop-7"><span class="no">07</span><span class="nm">보험청구 준비</span><span class="lock" aria-hidden="true">🔒</span><span class="go">누락 확인만</span></button>
+      <button class="sop-card" data-sop="8" data-locked="1" aria-expanded="false" data-testid="sop-8"><span class="no">08</span><span class="nm">미수금 체크</span><span class="lock" aria-hidden="true">🔒</span><span class="go">주 1회 목록화</span></button>
+      <button class="sop-card" data-sop="9" data-locked="1" aria-expanded="false" data-testid="sop-9"><span class="no">09</span><span class="nm">전화응대</span><span class="lock" aria-hidden="true">🔒</span><span class="go">첫 문장·모를 때</span></button>
+      <button class="sop-card" data-sop="10" data-locked="1" aria-expanded="false" data-testid="sop-10"><span class="no">10</span><span class="nm">카톡·문자</span><span class="lock" aria-hidden="true">🔒</span><span class="go">2시간 안에 답장</span></button>
+      <button class="sop-card" data-sop="11" data-locked="1" aria-expanded="false" data-testid="sop-11"><span class="no">11</span><span class="nm">리콜</span><span class="lock" aria-hidden="true">🔒</span><span class="go">병원이 직접 발송</span></button>
+      <button class="sop-card" data-sop="12" data-locked="1" aria-expanded="false" data-testid="sop-12"><span class="no">12</span><span class="nm">마감·소독·재고</span><span class="lock" aria-hidden="true">🔒</span><span class="go">3줄 노트</span></button>
     </div>
     <!-- 선택한 카드 바로 아래로 옮겨 펼쳐지는 상세 -->
     <div class="sop-detail" id="sopDetail"><div class="inner"><div class="pad" id="sopBody"></div></div></div>
     <div class="hr"></div>
-    <p class="note">SOP에 들어가는 것은 <b>업무 절차·확인 순서·그대로 쓰는 문장</b>뿐입니다. 환자 명단·차트·진료내역은 병원 안에 그대로 두고, 저희는 받지 않습니다.</p>
+    <p class="note">매뉴얼에 들어가는 것은 <b>업무 절차·확인 순서·그대로 쓰는 문장</b>뿐입니다. 환자 명단·차트·진료내역은 병원 안에 그대로 두고, 저희는 받지 않습니다.</p>
   </div>
 </section>
 
@@ -379,7 +407,7 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
   <div class="card">
     <div class="eyebrow">신입 이해도 5문항 (샘플)</div>
     <h2 class="h2">“읽었어요”와 “할 수 있어요”를 가르는 5문항</h2>
-    <p class="lead">실제 납품본은 20문항, 80점 미만이면 해당 SOP만 다시 교육합니다. 지금 눌러서 채점해 보세요.</p>
+    <p class="lead"><b>실제 납품본은 20문항</b>, 80점 미만이면 해당 매뉴얼만 다시 교육합니다. 지금 눌러서 채점해 보세요.</p>
     <div id="quizList"></div>
     <div class="quiz-actions">
       <button class="btn" id="quizSubmit" data-testid="quiz-submit">채점하기</button>
@@ -390,6 +418,31 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
       <div class="big"><span id="scoreNum">0</span>점</div>
       <div class="msg" id="scoreMsg"></div>
       <div class="row" id="scoreRow"></div>
+    </div>
+
+    <div class="quiz-locked" id="quizLocked">
+      <div class="ql-head">
+        <span class="ql-num">6~20</span>
+        <span class="ql-t">납품본 20문항 중 나머지 <b>15문항</b> — 치과 데스크 실전 상황</span>
+      </div>
+      <ol class="ql-list">
+        <li>미수금이 2주 넘은 환자에게 보내는 안내 문자, 첫 문장으로 맞는 것은?</li>
+        <li>보험청구 마감 전에 빠졌는지 확인해야 하는 항목은?</li>
+        <li>비급여 수가를 전화로 물어볼 때, 데스크가 답해도 되는 범위는?</li>
+        <li>진료가 30분 늦어질 때 대기 중인 환자에게 어떻게 알리는 것이 맞나?</li>
+        <li>지인을 소개해 준 환자에게 감사 인사를 남길 때, 남겨도 되는 정보는?</li>
+        <li>리콜 문자를 보냈는데 답이 없을 때 다음 행동은?</li>
+        <li>당일 취소 환자에게 재예약을 잡아 줄 때 먼저 확인할 것은?</li>
+        <li>영수증 재발급을 요청받았을 때 확인해야 하는 것은?</li>
+        <li>보호자가 동반한 미성년 환자의 동의는 누구에게 받나?</li>
+        <li>마감 때 카드·현금 합계가 1,000원 차이 날 때 처리 순서는?</li>
+        <li>신입 1주 차에 “이건 제가 결정해도 되나요?”라고 물을 때 기준은?</li>
+        <li>원장님이 진료 중일 때 전달해야 하는 일의 규칙은?</li>
+        <li>예약 없이 온 신규 환자를 맞이할 때 첫 안내는?</li>
+        <li>카드 부분취소·환불 요청이 들어오면 무엇을 먼저 확인하나?</li>
+        <li>환자가 “차트(진료기록) 사본 달라”고 할 때 데스크가 할 일은?</li>
+      </ol>
+      <div class="ql-lock">🔒 납품 시 우리 치과 기준으로 선택지·자동 채점이 활성화됩니다 <span>(실제 납품본은 20문항 · 80점 미만이면 해당 매뉴얼만 재교육)</span></div>
     </div>
   </div>
   <p class="note" style="margin-top:10px">※ 퀴즈는 <b>업무 절차</b>만 묻습니다. 진단·치료·비용 판단은 넣지 않았습니다 — 신입이 임상 판단을 하면 안 되기 때문입니다.</p>
@@ -411,7 +464,7 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
       <div class="person">
         <div class="ph"><span class="avatar">민</span><div><div class="nm">김민지</div><div class="role">데스크 · 경력 3년</div></div><span class="pct">96%</span></div>
         <div class="mini"><i style="width:96%"></i></div>
-        <div class="dt">12/12 SOP 완료 · 다음: 다음 신입 첫날 동행</div>
+        <div class="dt">12/12 매뉴얼 완료 · 다음: 다음 신입 첫날 동행</div>
       </div>
       <div class="person">
         <div class="ph"><span class="avatar">서</span><div><div class="nm">박서연</div><div class="role">신입 데스크 · 입사 12일</div></div><span class="pct">43%</span></div>
@@ -660,6 +713,8 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
   var body = document.getElementById('sopBody');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.sop-card'));
   var openId = null;
+  /* 01~03만 샘플 공개, 04~12는 90분 인터뷰 후 맞춤 제작(잠금) */
+  var LOCKED = {4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1};
 
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function renderSop(id){
@@ -674,7 +729,19 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
     html += '<h4>실수 방지</h4><ul>';
     d.warn.forEach(function(w){ html += '<li>' + esc(w) + '</li>'; });
     html += '</ul>';
-    html += '<div class="chk"><b>[병원 확인]</b> ' + esc(d.check) + ' — 이 값은 첫 상담에서 원장님 숫자로 채웁니다.</div>';
+    html += '<div class="chk"><b>[병원 확인]</b> ' + esc(d.check) + ' — 이 값은 첫 상담에서 우리 치과 실제 기준(시간·금액·규칙)으로 채웁니다.</div>';
+    body.innerHTML = html;
+  }
+  function renderLock(id){
+    var d = SOP[id];
+    var html = '';
+    html += '<div class="sop-lock">';
+    html += '<h3 style="font-size:16px;font-weight:600;letter-spacing:-.02em">' + esc(d.t) + '</h3>';
+    html += '<p style="font-size:12.5px;color:var(--sub);margin-top:4px">' + esc(d.goal) + '</p>';
+    html += '<div class="lt">🔒 90분 인터뷰 후 우리 치과 기준으로 상세 맞춤 제작됩니다</div>';
+    html += '<div class="ld">실제 납품본은 항목당 A4 1~2쪽 분량 · 30분 화상 점검 시 전체 샘플 열람</div>';
+    html += '<a class="btn" href="../#apply">무료 30분 화상 점검 신청 →</a>';
+    html += '</div>';
     body.innerHTML = html;
   }
   function closeSop(){
@@ -687,7 +754,7 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
       var id = c.dataset.sop;
       if(openId === id){ closeSop(); return; }
       cards.forEach(function(x){ x.setAttribute('aria-expanded', String(x === c)); });
-      renderSop(id);
+      if(LOCKED[id]){ renderLock(id); } else { renderSop(id); }
       /* 클릭한 카드 바로 아래에 상세를 붙이고 펼친다 */
       if(detail.parentNode !== c.parentNode || detail.previousElementSibling !== c){
         c.insertAdjacentElement('afterend', detail);
@@ -707,19 +774,19 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
   var QUIZ = [
     {q:'예약 변경 전화를 받았을 때, 가장 먼저 확인할 것은?',
      o:['변경 사유를 자세히 묻는다','이름과 현재 예약 일시','새로 원하는 시간','지금까지 받은 치료 내용'], a:1,
-     e:'SOP 03. 사유를 캐묻는 질문은 환자를 방어적으로 만듭니다. 이름과 기존 예약을 먼저 확인해야 빈자리를 바로 채울 수 있습니다.'},
+     e:'매뉴얼 03. 사유를 캐묻는 질문은 환자를 방어적으로 만듭니다. 이름과 기존 예약을 먼저 확인해야 빈자리를 바로 채울 수 있습니다.'},
     {q:'원장님이 확정하지 않은 치료비를 환자가 물었을 때, 맞는 문장은?',
      o:['“대략 50만 원 정도입니다”','“진찰 후 원장님이 정확히 안내드립니다”','“상담 받아보셔야 알 수 있어요”','“보험 되면 거의 무료입니다”'], a:1,
-     e:'SOP 01·05. 금액 추측은 나중에 분쟁의 근거가 됩니다. 3번은 책임을 환자에게 넘기는 말로 들립니다.'},
+     e:'매뉴얼 01·05. 금액 추측은 나중에 분쟁의 근거가 됩니다. 3번은 책임을 환자에게 넘기는 말로 들립니다.'},
     {q:'신입이 답을 모르는 질문을 받았을 때 올바른 처리는?',
      o:['아는 것처럼 답한다','바로 원장님께 넘긴다','“확인 후 30분 안에 다시 연락드리겠습니다”','“나중에 다시 전화 주세요”'], a:2,
-     e:'SOP 09. 약속한 시간을 지키는 것이 신뢰를 만듭니다. 4번은 재전화 부담을 환자에게 넘깁니다.'},
+     e:'매뉴얼 09. 약속한 시간을 지키는 것이 신뢰를 만듭니다. 4번은 재전화 부담을 환자에게 넘깁니다.'},
     {q:'노쇼 처리에서 데스크가 하면 안 되는 것은?',
      o:['10분 뒤 안내 문자를 보낸다','20분 뒤 전화를 1회 한다','예약표에 ‘부도’로 표시한다','“다음엔 예약 안 해드립니다”라고 말한다'], a:3,
-     e:'SOP 04. 기록은 하되 응징하는 말은 하지 않습니다. 그 한마디가 리뷰로 돌아옵니다.'},
+     e:'매뉴얼 04. 기록은 하되 응징하는 말은 하지 않습니다. 그 한마디가 리뷰로 돌아옵니다.'},
     {q:'마감 때 반드시 남겨야 하는 3가지는?',
      o:['환자 이름·연락처·증상','미수금 / 내일 예약 특이사항 / 재고 부족','오늘 매출·직원 평가·불만','청구 코드·삭감 내역·진단명'], a:1,
-     e:'SOP 12. 마감 노트는 “내일 아침 3분”을 위해 씁니다. 환자 정보는 노트에 남기지 않습니다.'}
+     e:'매뉴얼 12. 마감 노트는 “내일 아침 3분”을 위해 씁니다. 환자 정보는 노트에 남기지 않습니다.'}
   ];
   var answers = QUIZ.map(function(){ return -1; });
   var list = document.getElementById('quizList');
@@ -777,8 +844,8 @@ footer.foot .legal{font-size:11px;color:var(--muted2);margin-top:14px;line-heigh
     document.getElementById('scoreNum').textContent = score;
     var msg;
     if(score >= 80) msg = '통과입니다. 이 사람은 내일 데스크에 혼자 앉혀도 됩니다 — 남은 것은 속도입니다.';
-    else if(score >= 60) msg = '아슬아슬합니다. 틀린 항목의 SOP만 다시 읽히고, 3일 뒤 같은 문항으로 재확인하세요.';
-    else msg = '아직 통과가 아닙니다. 교육을 더 하라는 뜻이 아니라, SOP 문장이 이 병원 말투와 안 맞는다는 뜻입니다.';
+    else if(score >= 60) msg = '아슬아슬합니다. 틀린 항목의 매뉴얼만 다시 읽히고, 3일 뒤 같은 문항으로 재확인하세요.';
+    else msg = '아직 통과가 아닙니다. 교육을 더 하라는 뜻이 아니라, 매뉴얼 문장이 이 병원 말투와 안 맞는다는 뜻입니다.';
     document.getElementById('scoreMsg').textContent = msg;
     document.getElementById('scoreRow').innerHTML =
         '<span>5문항 중 ' + correct + '개 정답</span>'

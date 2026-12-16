@@ -358,7 +358,13 @@ details.src summary::-webkit-details-marker{display:none}
 details.src summary::after{content:'';width:9px;height:9px;border-right:1.6px solid var(--muted2);border-bottom:1.6px solid var(--muted2);transform:rotate(45deg);transition:.2s;margin-left:12px}
 details.src[open] summary::after{transform:rotate(-135deg)}
 details.src ul{margin:18px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.75}
-footer{padding:40px 0 60px;background:var(--bg)}
+footer{padding:40px 0 60px;background:var(--bg)}/* ── 보증(퇴사 사유 분석 리포트) ── */
+.paycard .rep-cond{display:inline-block;font-size:11.5px;color:var(--muted);margin:2px 0 0;line-height:1.62}
+.paycard .rep-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:8px 15px;
+  border:1px solid var(--hair);border-radius:980px;background:#fff;color:var(--ink);
+  font-size:12.5px;font-weight:600;text-decoration:none;letter-spacing:-.01em;transition:.18s var(--ease)}
+.paycard .rep-link:active{background:var(--fill);transform:scale(.985)}
+
 footer .biz{font-size:13px;font-weight:600;color:var(--ink);line-height:1.7;word-break:keep-all}
 footer .biz .nw{white-space:nowrap;
   display:inline-block}
@@ -482,15 +488,15 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     <p class="lead" style="margin-top:10px;font-size:14px;color:rgba(255,255,255,.5)">(프로 구성 기준 전체 체험 · 스타터는 매뉴얼·온보딩·채용 키트 제공)</p>
     <div class="demo-wrap">
       <div class="video-box">
-        <video autoplay muted loop playsinline controls preload="auto" poster="video/poster.jpg?v=6" data-testid="demo-video" aria-label="30초 시연 영상 (자동재생·반복)">
-          <source src="video/demo.mp4?v=6" type="video/mp4">
+        <video autoplay muted loop playsinline controls preload="auto" poster="video/poster.jpg?v=7" data-testid="demo-video" aria-label="30초 시연 영상 (자동재생·반복)">
+          <source src="video/demo.mp4?v=7" type="video/mp4">
           브라우저가 영상을 지원하지 않습니다. <a href="video/demo.mp4">영상 내려받기</a>
         </video>
         <div class="video-cap"><b class="kt">30초</b> 시연 — 온보딩 로드맵 → 매뉴얼 → 퀴즈 → 현황판</div>
       </div>
       <div class="video-side">
         <h3>체험 데모 열기</h3>
-        <p>로드맵 체크, SOP 12종 펼치기, 5문항 채점, 현황판까지 모두 눌러집니다.</p>
+        <p>로드맵 체크, 매뉴얼 12종 펼치기, 5문항 채점, 현황판까지 모두 눌러집니다.</p>
         <a class="btn block cta-pulse" style="margin-top:20px" href="demo/index.html" target="_blank" rel="noopener" data-testid="open-demo">체험 데모화면 테스트 해보기 →</a>
         <p style="margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.42)">모바일에서 열면 더 잘 보입니다.</p>
         <a class="cue" href="#offer" data-scroll>
@@ -515,7 +521,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         <div class="pr">190만 원<small>첫 3곳 한정 론칭가 · 4호부터 240만 원 인상 예정 · VAT 별도</small></div>
         <div class="for">1~2인 의원 · 예산 민감</div>
         <ul>
-          <li>업무 SOP 12종 (접수·예약·수납·응대·리콜·마감)</li>
+          <li>업무 매뉴얼 12종 (접수·예약·수납·응대·리콜·마감)</li>
           <li>30일 온보딩 체크리스트(28항목)</li>
           <li>첫 3일 스크립트 (전화 10종·컴플레인 5종)</li>
           <li>채용 키트 (공고 문구 3종·면접 질문)</li>
@@ -556,7 +562,9 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         · 선금·잔금 금액 — 스타터 각 <b>950,000원</b>(VAT 별도, VAT 포함 실입금액 1,045,000원) / 프로 각 <b>1,450,000원</b>(VAT 별도, VAT 포함 실입금액 1,595,000원)<br>
         · 납품 후 <b class="mark">14일 내 수정 2회 포함</b> (추가 수정은 월 운영에 포함)<br>
         · 3개월 내 신입이 1개월 안에 퇴사하면 <b class="mark">1회 무상 재작업 + 퇴사 사유 분석 리포트</b><br>
-        · 템플릿만 먼저 필요하시면 <b>치과 데스크 SOP 6종 템플릿 4.9만 원</b>으로 시작하실 수 있습니다 (문자에 “템플릿”이라고 적어 주세요)
+        <span class="rep-cond">└ 퇴사 통보 후 3일 내 근거 3종(체크리스트 완료율 · 주 15분 면담 메모 · 5문항 체크표) 제출 시 제공</span><br>
+        <a class="rep-link" href="resignation_report_sample.pdf" target="_blank" rel="noopener" data-testid="resignation-report-link">퇴사 사유 분석 리포트 견본 보기 →</a><br>
+        · 템플릿만 먼저 필요하시면 <b>치과 데스크 매뉴얼 6종 템플릿 4.9만 원</b>으로 시작하실 수 있습니다 (문자에 “템플릿”이라고 적어 주세요)
       </div>
     </div>
   </div>
@@ -573,7 +581,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         <li><span class="b x">×</span><div><b>환자 개인정보 수집 <span class="zero">0건</span></b> — 이름·연락처·차트·진료내역을 받지 않습니다. 리콜 명단은 병원 EMR에서 병원이 직접 발송합니다.</div></li>
         <li><span class="b x">×</span><div><b>환자에게 보이는 콘텐츠 <span class="zero">0건</span></b> — 블로그·체험단 후기·리뷰 답글·할인 이벤트·플레이스 문구는 만들지 않습니다(의료광고 규제 영역).</div></li>
         <li><span class="b x">×</span><div><b>노무 문서 작성 대행 제외</b> — 취업규칙·근로계약서·임금대장은 작성하지 않습니다.</div></li>
-        <li><span class="b">✓</span><div><b>하는 일</b> — 데스크 업무 절차서(SOP), 첫 3일 스크립트, 온보딩 체크리스트, 교육 영상, 퀴즈, 채용공고 문구 정리. 전부 병원 내부 문서입니다.</div></li>
+        <li><span class="b">✓</span><div><b>하는 일</b> — 데스크 업무 절차서(매뉴얼), 첫 3일 스크립트, 온보딩 체크리스트, 교육 영상, 퀴즈, 채용공고 문구 정리. 전부 병원 내부 문서입니다.</div></li>
       </ul>
     </div>
 
