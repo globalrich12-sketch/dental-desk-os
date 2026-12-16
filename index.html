@@ -273,6 +273,13 @@ select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0
 .sms-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .sms-actions .btn{flex:1 1 0;min-width:0;font-size:15px;padding:14px 12px;white-space:nowrap}
 .sms-actions .btn.wide{flex:1 1 100%;width:100%}
+/* 신청 접수 결과 (FormSubmit) */
+.sent{display:none;margin-top:18px;background:rgba(16,185,129,.16);color:#A7F3D0;box-shadow:inset 0 0 0 1px rgba(16,185,129,.42);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.6;font-weight:600}
+.sent.on{display:block;animation:fade .3s var(--ease)}
+.fallback{display:none;margin-top:12px;font-size:13px;line-height:1.65;color:#CBD5E1}
+.fallback.on{display:block;animation:fade .3s var(--ease)}
+.fallback a{color:#FDE68A;text-decoration:underline;text-underline-offset:2px}
+.btn[disabled]{opacity:.62;cursor:progress}
 /* 모바일: 긴 버튼 문구가 깨지지 않게 세로 배치 */
 @media (max-width:560px){
   .sms-actions{flex-direction:column}
@@ -502,8 +509,8 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     <p class="lead" style="margin-top:10px;font-size:14px;color:rgba(255,255,255,.5)">(프로 구성 기준 전체 체험 · 스타터는 매뉴얼·온보딩·채용 키트 제공)</p>
     <div class="demo-wrap">
       <div class="video-box">
-        <video autoplay muted loop playsinline controls preload="auto" poster="video/poster.jpg?v=7" data-testid="demo-video" aria-label="30초 시연 영상 (자동재생·반복)">
-          <source src="video/demo.mp4?v=7" type="video/mp4">
+        <video autoplay muted loop playsinline controls preload="auto" poster="video/poster.jpg?v=8" data-testid="demo-video" aria-label="30초 시연 영상 (자동재생·반복)">
+          <source src="video/demo.mp4?v=8" type="video/mp4">
           브라우저가 영상을 지원하지 않습니다. <a href="video/demo.mp4">영상 내려받기</a>
         </video>
         <div class="video-cap"><b class="kt">30초</b> 시연 — 온보딩 로드맵 → 매뉴얼 → 퀴즈 → 현황판</div>
@@ -729,17 +736,11 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         </div>
         <div class="error" id="applyError" role="alert"></div>
         <div class="sms-actions">
-          <button class="btn wide" id="makeSms" data-testid="make-sms">화상 점검 신청 접수</button>
+          <button class="btn wide" id="makeSms" data-testid="make-sms" type="button">화상 점검 신청 접수</button>
         </div>
         <p class="small" style="margin-top:10px">접수해 주시면 <b>평일 10:00~16:30 내 순서대로</b> 연락드립니다.</p>
-        <div class="sms-preview" id="smsPreview">
-          <label class="small slabel" for="smsBody">보낼 문자 내용 (수정 가능)</label>
-          <textarea id="smsBody" data-testid="sms-body"></textarea>
-          <div class="sms-actions">
-            <a class="btn" id="smsLink" data-testid="sms-link" href="#">문자 앱 열기</a>
-            <button class="btn on-card" id="copyBtn" data-testid="copy-btn">문구 복사</button>
-          </div>
-        </div>
+        <div class="sent" id="applyDone" data-testid="apply-done" role="status" aria-live="polite">신청이 접수되었습니다! 평일 10:00~16:30 내 순서대로 연락드리겠습니다.</div>
+        <div class="fallback" id="applyFallback" data-testid="apply-fallback">자동 접수가 되지 않았습니다. <a id="mailFallback" href="mailto:laces@kakao.com">메일로 신청하기 (laces@kakao.com)</a> 를 눌러 방금 적으신 내용을 그대로 보내 주세요.</div>
     </div>
   </div>
     <a class="cue back" href="#offer" data-scroll>
@@ -791,7 +792,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       <li><b>받는 정보</b> — 문자·전화로 상담을 신청하시면 병원명·성함·연락처를 받습니다. 상담·견적·계약 이행 목적으로만 사용하며, 그 밖의 목적으로 쓰지 않습니다.</li>
       <li><b>보유 기간</b> — 상담만 진행한 경우 상담 종료 후 3개월 내 파기, 계약한 경우 관련 법령(전자상거래법·국세기본법)이 정한 기간 동안 보관합니다.</li>
       <li><b>제3자 제공·처리 위탁</b> — 하지 않습니다.</li>
-      <li><b>개인정보 보호책임자</b> — 킹스 주식회사 (문의 laces@kakao.com). 언제든지 열람·정정·삭제를 요청할 수 있습니다.</li>
+      <li>개인정보 보호책임자: 서경하 (대표이사) · 문의 laces@kakao.com — 언제든지 열람·정정·삭제를 요청할 수 있습니다.</li>
     </ol>
     <div class="eff">시행일 2026-12-15</div>
   </div>
@@ -915,7 +916,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     return {once: once, year: year, quit: quit, pay: pay};
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-calc]'), function(el){
-    el.addEventListener('change', function(){ calc(); if(result.classList.contains('on')) buildSms(); });
+    el.addEventListener('change', function(){ calc(); });
   });
 
   /* ───────────── 채점 ───────────── */
@@ -996,14 +997,15 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
 
     result.classList.add('on');
     result.scrollIntoView({block:'start', behavior:'smooth'});
-    buildSms();
   });
 
-  /* ───────────── 문자 문안 ───────────── */
-  var smsPreview = document.getElementById('smsPreview');
-  var smsBody = document.getElementById('smsBody');
-  var smsLink = document.getElementById('smsLink');
-  var PHONE = '01029400177';
+  /* ───────────── 신청 접수 (FormSubmit AJAX → laces@kakao.com) ───────────── */
+  var APPLY_ENDPOINT = 'https://formsubmit.co/ajax/laces@kakao.com';
+  var APPLY_SUBJECT = '[치과 데스크 OS] 30분 무료 화상 점검 신청';
+  var applyBtn = document.getElementById('makeSms');
+  var applyDone = document.getElementById('applyDone');
+  var applyFallback = document.getElementById('applyFallback');
+  var mailFallback = document.getElementById('mailFallback');
 
   function weakList(){
     var out = [];
@@ -1013,27 +1015,17 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     return out;
   }
 
-  function buildSms(){
-    var hospital = document.getElementById('fHospital').value.trim();
-    var name = document.getElementById('fName').value.trim();
-    var when = document.getElementById('fWhen').value;
-    var phone = document.getElementById('fPhone').value.trim();
-    var hasScore = result.classList.contains('on');
-    var score = document.getElementById('scoreNum').textContent;
-    var grade = document.getElementById('gradeBadge').textContent;
+  /* 자가진단을 마쳤을 때만 점수·취약 문항·손실 추정을 요약에 담는다 */
+  function diagnosisSummary(){
+    if(!result.classList.contains('on')) return '';
+    var out = ['자가진단 ' + document.getElementById('scoreNum').textContent + '점(' +
+      document.getElementById('gradeBadge').textContent + ' · ' +
+      document.getElementById('gradeLabel').textContent + ')'];
+    var w = weakList();
+    if(w.length) out.push('취약 문항: ' + w.join(' / '));
     var c = calc();
-    var lines = [];
-    lines.push('[30분 무료 화상 점검 신청]');
-    lines.push('병원: ' + (hospital || '(병원명)') + (name ? ' / 원장 ' + name : ''));
-    if(hasScore) lines.push('자가진단: ' + score + '점(' + grade + ')');
-    if(c.quit > 0) lines.push('재채용 손실: 연 ' + won(c.year) + ' 추정');
-    lines.push('희망 시간: ' + when);
-    if(phone) lines.push('연락처: ' + phone);
-    lines.push('데스크 인수인계 OS 문의');
-    var body = lines.join('\n');
-    smsBody.value = body;
-    smsLink.href = 'sms:' + PHONE + '?body=' + encodeURIComponent(body);
-    return body;
+    if(c.quit > 0) out.push('재채용 손실 추정: 연 ' + won(c.year));
+    return out.join('\n');
   }
 
   /* 번호 검증: 숫자만 남겨 8~11자리(휴대폰·유선·대표번호)인지 확인 */
@@ -1043,10 +1035,32 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     return /^(0[0-9]{7,10})$/.test(d) || /^(1[5-9][0-9]{5,7})$/.test(d);
   }
 
-  document.getElementById('makeSms').addEventListener('click', function(){
+  function mailtoHref(hospital, name, when, phone, summary){
+    var body = '병원명: ' + hospital + '\n원장님 성함: ' + (name || '(미기재)') +
+      '\n편한 시간: ' + when + '\n연락처: ' + phone + (summary ? '\n\n' + summary : '');
+    return 'mailto:laces@kakao.com?subject=' + encodeURIComponent(APPLY_SUBJECT) +
+      '&body=' + encodeURIComponent(body);
+  }
+
+  function applyFail(){
+    applyBtn.disabled = false;
+    applyBtn.textContent = '화상 점검 신청 접수';
+    applyDone.classList.remove('on');
+    applyFallback.classList.add('on');
+    applyFallback.scrollIntoView({block:'center', behavior:'smooth'});
+  }
+
+  function applyOk(){
+    applyDone.classList.add('on');
+    applyFallback.classList.remove('on');
+    applyBtn.textContent = '접수 완료';
+    applyDone.scrollIntoView({block:'center', behavior:'smooth'});
+  }
+
+  applyBtn.addEventListener('click', function(){
     var hospital = document.getElementById('fHospital').value.trim();
     if(!hospital){
-      applyError.innerHTML = '<b>병원명이 비어 있습니다.</b> 문자에 들어갈 병원명을 먼저 적어 주세요. (성함은 선택입니다)';
+      applyError.innerHTML = '<b>병원명이 비어 있습니다.</b> 접수하려면 병원명을 먼저 적어 주세요. (성함은 선택입니다)';
       applyError.classList.add('on');
       document.getElementById('fHospital').focus();
       return;
@@ -1066,26 +1080,38 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
       return;
     }
     applyError.classList.remove('on');
-    if(!result.classList.contains('on')){
-      /* 진단 없이도 문안은 만들 수 있게 하되, 안내를 남긴다 */
-      smsPreview.classList.add('on');
-      buildSms();
-      smsPreview.scrollIntoView({block:'center', behavior:'smooth'});
-      toast('진단 전이라 점수는 빠졌습니다');
-      return;
-    }
-    smsPreview.classList.add('on');
-    buildSms();
-    smsPreview.scrollIntoView({block:'center', behavior:'smooth'});
-  });
+    applyDone.classList.remove('on');
+    applyFallback.classList.remove('on');
 
-  ['fHospital','fName','fWhen','fPhone'].forEach(function(id){
-    var el = document.getElementById(id);
-    el.addEventListener('input', function(){ if(smsPreview.classList.contains('on')) buildSms(); });
-  });
+    var name = document.getElementById('fName').value.trim();
+    var when = document.getElementById('fWhen').value;
+    var summary = diagnosisSummary();
+    var payload = {
+      hospital: hospital,
+      name: name,
+      preferred_time: when,
+      phone: phoneVal,
+      _subject: APPLY_SUBJECT,
+      _template: 'table'
+    };
+    if(summary) payload.diagnosis_summary = summary;
+    mailFallback.href = mailtoHref(hospital, name, when, phoneVal, summary);
 
-  document.getElementById('callBtn') && document.getElementById('callBtn').addEventListener('click', function(){
-    window.location.href = 'tel:' + PHONE;
+    applyBtn.disabled = true;
+    applyBtn.textContent = '접수 중...';
+
+    fetch(APPLY_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data = null;
+        try{ data = JSON.parse(text); }catch(e){ data = null; }
+        if(!res.ok || !data || String(data.success) !== 'true') throw new Error('submit failed');
+        return data;
+      });
+    }).then(applyOk).catch(applyFail);
   });
 
   var toastEl = document.getElementById('toast');
@@ -1096,21 +1122,6 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1600);
   }
-
-  document.getElementById('copyBtn').addEventListener('click', function(){
-    var text = smsBody.value;
-    function done(){ toast('문구를 복사했습니다'); }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
-    function fallback(){
-      smsBody.removeAttribute('readonly');
-      smsBody.select();
-      smsBody.setSelectionRange(0, 99999);
-      try{ document.execCommand('copy'); done(); }catch(e){ toast('길게 눌러 복사해 주세요'); }
-      window.getSelection().removeAllRanges();
-    }
-  });
 
   /* 부드러운 이동 + 하단 CTA */
   Array.prototype.forEach.call(document.querySelectorAll('[data-scroll]'), function(a){
