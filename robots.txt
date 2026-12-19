@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://globalrich12-sketch.github.io/dental-desk-os/sitemap.xml
+Sitemap: https://dentalos.kr/sitemap.xml

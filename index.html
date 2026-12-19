@@ -357,6 +357,38 @@ select:focus,input:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(0
 .video-side h3{font-size:19px;font-weight:600;letter-spacing:-.02em}
 .video-side p{font-size:14px;color:rgba(255,255,255,.6);margin-top:10px;line-height:1.66}
 
+/* ── 프로 교육 영상 EP01 샘플 ── */
+#ep01{background:#000;border-top:1px solid rgba(255,255,255,.07)}
+.h2 br.m{display:none}
+@media (max-width:759px){.h2 br.m{display:inline}}
+.ep01-wrap{max-width:996px;margin:26px auto 0}
+.ep01-box{box-shadow:0 26px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.09)}
+.ep01-box video{max-height:560px;background:#06070A;aspect-ratio:16/9}
+.ep01-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ep01-meta .m{background:rgba(255,255,255,.06);border-radius:16px;padding:16px 10px;text-align:center;min-width:0}
+.ep01-meta .m b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.3}
+.ep01-meta .m span{display:block;font-size:11.5px;color:rgba(255,255,255,.52);margin-top:5px;line-height:1.45;word-break:keep-all}
+.ep01-note{font-size:13px;color:rgba(255,255,255,.5);margin-top:16px;line-height:1.68;letter-spacing:-.005em}
+.ep01-note b{color:rgba(255,255,255,.82);font-weight:600}
+.ep01-lineup{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ep01-lineup li{display:flex;align-items:baseline;gap:7px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:11px 12px;font-size:12.5px;color:rgba(255,255,255,.72);line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.ep01-lineup li b{flex:0 0 auto;font-size:11px;font-weight:700;color:rgba(255,255,255,.5);letter-spacing:.02em}
+.ep01-lineup li.now{background:rgba(255,214,10,.1);border-color:rgba(255,214,10,.34);color:#fff}
+.ep01-lineup li.now b{color:#FFD60A}
+.ep01-lineup li .tag{flex:0 0 auto;margin-left:auto;font-style:normal;font-size:10px;font-weight:700;color:#0F172A;background:#FFD60A;border-radius:999px;padding:2px 7px;letter-spacing:0}
+.ep01-wrap .cue{margin-top:22px}
+@media (max-width:759px){.ep01-lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .ep01-meta{gap:8px}
+  .ep01-meta .m{padding:13px 6px;border-radius:14px}
+  .ep01-meta .m b{font-size:15px}
+  .ep01-meta .m span{font-size:10.5px}
+  .ep01-lineup{gap:7px}
+  .ep01-lineup li{padding:10px;font-size:11.5px;gap:6px}
+  .ep01-lineup li b{font-size:10.5px}
+  .ep01-lineup li .tag{font-size:9.5px;padding:2px 6px}
+}
+
 /* ── 안전선 ── */
 .safe{background:#fff;border-radius:24px;padding:10px 28px;margin-top:24px;box-shadow:var(--shadow)}
 .safe ul{margin:0;padding:0;list-style:none}
@@ -525,13 +557,56 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         <p>로드맵 체크, 매뉴얼 12종 펼치기, 5문항 채점, 현황판까지 모두 눌러집니다.</p>
         <a class="btn block cta-pulse" style="margin-top:20px" href="demo/index.html" target="_blank" rel="noopener" data-testid="open-demo">체험 데모화면 테스트 해보기 →</a>
         <p style="margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.42)">모바일에서 열면 더 잘 보입니다.</p>
-        <a class="cue" href="#offer" data-scroll>
+        <a class="cue" href="#ep01" data-scroll>
           <span class="cue-k">다음</span>
-          <span class="cue-t"><b>가격과 결제 조건은 바로 아래에</b>스타터 190만 · 프로 290만 · 월 운영 19만 (VAT 별도)</span>
+          <span class="cue-t"><b>실제 납품되는 프로 교육 영상 보기</b>EP 01 샘플 — 소리 켜고 보세요</span>
           <span class="cue-a" aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 프로 교육 영상 EP01 샘플 -->
+<section id="ep01" class="dark" style="scroll-margin-top:12px" data-testid="ep01-section">
+  <div class="wrap">
+    <div class="eyebrow">실제 납품되는 프로 교육 영상 · EP 01 샘플</div>
+    <h2 class="h2">“첫 출근 날,<br class="m"> 가장 먼저 할 일은<br><span class="kt">접수</span>가 아닙니다”</h2>
+    <p class="lead">매뉴얼 12종 전 과정을 다루는 <b>12편의 교육 영상</b> 중 <b>EP 01 샘플</b>입니다. 실제 프로그램 화면에 나레이션과 전 구간 자막을 입혀, 신입이 첫날 아침 그대로 따라 할 수 있게 만들었습니다.</p>
+    <div class="ep01-wrap">
+      <div class="video-box ep01-box">
+        <video controls playsinline preload="metadata" poster="video/ep01_poster.jpg?v=2" width="1920" height="1080" data-testid="ep01-video" aria-label="프로 교육 영상 EP01 샘플 — 첫날 아침, 문 열고 시작하기 &amp; 초진 접수 핵심">
+          <source src="video/ep01_sample.mp4?v=1" type="video/mp4">
+          브라우저가 영상을 지원하지 않습니다. <a href="video/ep01_sample.mp4">영상 내려받기</a>
+        </video>
+        <div class="video-cap"><b class="kt">EP 01</b> 첫날 아침 — 문 열고 시작하기 &amp; 초진 접수 핵심</div>
+      </div>
+      <div class="ep01-meta">
+        <div class="m"><b>12편</b><span>매뉴얼 12종 전 과정 · 한 편에 한 가지 업무</span></div>
+        <div class="m"><b>1080p</b><span>나레이션 + 전 구간 자막</span></div>
+        <div class="m"><b>실제 화면</b><span>매뉴얼 01 접수 · 첫날 로드맵</span></div>
+      </div>
+      <ol class="ep01-lineup" data-testid="ep01-lineup" aria-label="프로 교육 영상 12편 라인업">
+        <li class="now"><b>EP01</b><span>첫날 아침 — 문 열고 시작하기·초진 접수</span><em class="tag">샘플</em></li>
+        <li><b>EP02</b><span>예약 — 간격과 정원</span></li>
+        <li><b>EP03</b><span>예약 변경·취소 — 빈자리 채우기</span></li>
+        <li><b>EP04</b><span>노쇼 방어 — 문자·전화·3회 규칙</span></li>
+        <li><b>EP05</b><span>수납 — 금액과 영수증</span></li>
+        <li><b>EP06</b><span>카드·현금영수증 — 차액 0원</span></li>
+        <li><b>EP07</b><span>보험청구 준비 — 누락 확인만</span></li>
+        <li><b>EP08</b><span>미수금 체크 — 주 1회</span></li>
+        <li><b>EP09</b><span>전화응대 — 첫 문장과 모를 때</span></li>
+        <li><b>EP10</b><span>카톡·문자 응대 — 빠른 답장</span></li>
+        <li><b>EP11</b><span>리콜 — 병원이 직접 발송</span></li>
+        <li><b>EP12</b><span>마감·소독·재고 — 3줄 노트</span></li>
+      </ol>
+      <p class="ep01-note">휴대폰에서는 가로로 돌리거나 전체 화면으로 보시면 자막이 더 선명합니다. 프로(풀) 구성에는 매뉴얼 12종 전 과정을 다루는 <b>실전 데스크 교육 영상 12편</b>이 들어가고, 원장님께서 촬영해 주신 영상은 <b>맞춤 편집·탑재</b>로 함께 넣어 드립니다.</p>
+    </div>
+    <a class="cue" href="#offer" data-scroll>
+      <span class="cue-k">다음</span>
+      <span class="cue-t"><b>가격과 결제 조건은 바로 아래에</b>스타터 190만 · 프로 290만 · 월 운영 19만 (VAT 별도)</span>
+      <span class="cue-a" aria-hidden="true">↓</span>
+    </a>
   </div>
 </section>
 
@@ -561,7 +636,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
         <div class="for">3~5인 · 직원 교체가 잦은 병원</div>
         <ul>
           <li>스타터 전체</li>
-          <li>교육 영상 6편 (3~5분, 자막)</li>
+          <li>실전 데스크 교육 영상 12편 (매뉴얼 12종 전 과정) + 원장님 촬영 영상 맞춤 편집·탑재</li>
           <li>이해도 퀴즈 20문항 + 통과 기준</li>
           <li>원장님 1분 현황판</li>
           <li>신입 퇴사 막는 주 15분 면담 질문표</li>
@@ -719,7 +794,7 @@ dialog.dlg .dlg-b .eff{font-size:12px;color:var(--muted2);margin-top:14px}
           <input type="hidden" name="access_key" value="252a8405-70d9-4080-a0c2-3eac03efdafc">
           <input type="hidden" name="subject" value="[치과 데스크 OS] 30분 무료 화상 점검 신청">
           <input type="hidden" name="from_name" value="치과 데스크 OS 신청 폼">
-          <input type="hidden" name="redirect" value="https://globalrich12-sketch.github.io/dental-desk-os/?sent=1#apply">
+          <input type="hidden" name="redirect" value="https://dentalos.kr/?sent=1#apply">
           <input type="hidden" name="diagnosis_summary" id="fSummary" value="">
           <input type="checkbox" name="botcheck" id="fBotcheck" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="grid2" style="margin-top:12px">
